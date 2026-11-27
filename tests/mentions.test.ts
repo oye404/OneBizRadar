@@ -32,7 +32,7 @@ async function article(title: string, summary: string) {
     bodyText: "Fixture body", bodyHtml: "<p>Fixture body</p>", bodyStatus: "ok", via: "fetch", publishedAt: at });
   await sql`UPDATE articles SET grouping_status = 'complete' WHERE id = ${articleId}`;
   await sql`INSERT INTO analyses (article_id, input_revision, origin, relevance, category, title_zh, summary_zh, score, selected)
-    VALUES (${articleId}, 1, 'rule', 'pass', 'industry', ${title}, ${summary}, 90, true)`;
+    VALUES (${articleId}, 1, 'rule', 'pass', 'opportunity', ${title}, ${summary}, 90, true)`;
   await publishArticle(articleId, { releasedAt: at });
   return articleId;
 }
@@ -74,9 +74,9 @@ test("a report is sent the pages its lead and summaries name", async () => {
   const key = "2096-02-01";
   await sql`INSERT INTO reports (kind, key, window_start, window_end, content, generated_at)
     VALUES ('daily', ${key}, ${at}, ${at}, ${sql.json({
-      lead: { title: "英伟达发布新卡", leadParagraph: "英伟达发布新卡。" },
+      lead: { title: "谷歌发布新工具", leadParagraph: "谷歌发布新工具。" },
       sections: [{ label: "模型", items: [{ itemId: id, title: "Dots 2 发布", summary: "Dots 2 上线。", sourceUrl: "https://example.com", sourceName: "Mention source" }] }],
     } as never)}, ${at})`;
   const report = (await loadReport("daily", key))!;
-  assert.deepEqual(hrefs(report.mentions), ["/topics/nvidia", "/models/dots-2"]);
+  assert.deepEqual(hrefs(report.mentions), ["/topics/google", "/models/dots-2"]);
 });

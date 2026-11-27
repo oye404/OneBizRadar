@@ -5,8 +5,8 @@
     { "key": "genre", "name": "内容类型", "blurb": "按内容看：需求信号、产品案例、增长变现……" }
   ],
   "topics": [
-    { "slug": "openai", "name": "OpenAI", "group": "company", "entityId": "openai", "definition": "OpenAI 的模型、产品、定价与生态变化，以及它对一人创业者的可用性。" },
-    { "slug": "anthropic", "name": "Anthropic", "group": "company", "entityId": "anthropic", "definition": "Anthropic 与 Claude 的能力、工具与应用变化。" },
+    { "slug": "openai", "name": "OpenAI", "group": "company", "entityId": "openai", "aliases": ["ChatGPT"], "definition": "OpenAI 的模型、产品、定价与生态变化，以及它对一人创业者的可用性。" },
+    { "slug": "anthropic", "name": "Anthropic", "group": "company", "entityId": "anthropic", "aliases": ["Claude"], "definition": "Anthropic 与 Claude 的能力、工具与应用变化。" },
     { "slug": "google", "name": "Google", "group": "company", "entityId": "google", "aliases": ["Gemini", "DeepMind"], "definition": "Google 与 Gemini 的产品、开发工具和商业化动向。" },
     { "slug": "indie-hackers", "name": "Indie Hackers", "group": "company", "entityId": "indie-hackers", "definition": "Indie Hackers 上的需求讨论、收入公开与创业复盘。" },
     { "slug": "product-hunt", "name": "Product Hunt", "group": "company", "entityId": "product-hunt", "definition": "Product Hunt 上的新产品发布、定位与早期反馈。" },

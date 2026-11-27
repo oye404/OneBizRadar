@@ -38,13 +38,21 @@ test("a short laptop window keeps several outline entries and can reach the last
 });
 
 // WebKit can send Home/End to the page even when an overflowing outline contains CSS overscroll.
-test("outline keyboard scrolling stays inside its boundary in WebKit", async () => {
+test("outline keyboard scrolling stays inside its boundary in WebKit", async (t) => {
+  // Launch first: a platform without a WebKit build (macOS 12 and older since Playwright 1.61) must
+  // skip here, not leave the web server listening and hang the whole run.
+  let browser: Awaited<ReturnType<typeof webkit.launch>>;
+  try {
+    browser = await webkit.launch();
+  } catch (error) {
+    t.skip(`webkit is unavailable here: ${(error as Error).message.split("\n")[0]}`);
+    return;
+  }
   const outline = Array.from({ length: 40 }, (_, i) => ({ id: `section-${i}`, level: 2, text: `Section ${i}` }));
   const item = itemDetail({ id: "outline-keys", title: "键盘目录检查", outline,
     body: { zh: outline.map(o => `<h2 id="${o.id}">${o.text}</h2><p>${"固定正文。".repeat(100)}</p>`).join(""), original: null, zhKind: "original", complete: true },
   });
   const web = await startWebServer(fakeApi(url => url.pathname === "/api/site/items/outline-keys" ? item : undefined));
-  const browser = await webkit.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: "reduce" });
     await visit(page, web.origin + "/items/outline-keys");

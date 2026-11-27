@@ -35,6 +35,7 @@ docker compose up -d --build
 - 构建时 npm 走国内镜像：`docker compose build --build-arg NPM_REGISTRY=https://registry.npmmirror.com`，然后 `docker compose up -d`。
 - 拉取 Docker 镜像慢，先给 Docker 配置镜像加速。
 - 海外信源抓不到时，在 `.env` 里设置 `EGRESS_PROXY_URL`：抓信源和图片时走这个代理，调用模型接口不走。
+- **局域网网关开了透明代理（fake-ip 模式）时也要配代理**：这类网关（家用路由器上的 OpenClash 等）会劫持全部明文 DNS，所有域名都解析到 `198.18.0.0/15` 保留段，采集框架的 SSRF 防护按设计拒绝这个网段，信源全部报 `Blocked private address`。compose 自带一个只对同栈开放的转发代理服务（`egress-proxy`），在 `.env` 里配 `EGRESS_PROXY_URL=http://egress-proxy:8888` 即可：域名校验和隧道都通过代理内的 DoH 拿真实 IP，防护不降级；DoH 上游可用 `EGRESS_DNS_UPSTREAMS` 换（默认 cloudflare，连不上时加 `https://dns.google/resolve`）。不在这种网络里时这段配置删掉即可，代理服务也可整段删掉。
 - 对外提供网站服务需要先完成 ICP 备案，备案号填在 `site/site.ts` 的 `icp`。
 
 ### 配域名和 HTTPS

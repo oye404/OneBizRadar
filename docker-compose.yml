@@ -45,6 +45,14 @@ services:
     restart: "no"
     command: ["sh", "-c", "node scripts/migrate.ts && node scripts/seed.ts"]
 
+  # 转发代理：EGRESS_PROXY_URL=http://egress-proxy:8888 时，采集的域名校验与隧道都经它出网
+  # （局域网网关用 fake-ip 劫持明文 DNS 的环境必须有代理才能过 SSRF 防护，见 .env）。
+  # 只对同栈网络开放；不配 EGRESS_PROXY_URL 时这个服务不被使用，可以整段删掉。
+  egress-proxy:
+    image: alpine:3.20
+    restart: unless-stopped
+    command: ["sh", "-c", "apk add -q tinyproxy && printf 'Port 8888\\nListen 0.0.0.0\\nTimeout 600\\nAllow 127.0.0.1\\nAllow 172.16.0.0/12\\n' > /etc/tinyproxy/tinyproxy.conf && exec tinyproxy -d"]
+
   api:
     <<: *backend
     command: ["node", "apps/api/src/main.ts"]

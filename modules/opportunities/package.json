@@ -1,0 +1,15 @@
+{
+  "name": "@onebizradar/opportunities",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./module.ts",
+    "./server": "./server.ts",
+    "./web": "./web.tsx"
+  },
+  "dependencies": {
+    "@onebizradar/backend": "*",
+    "@onebizradar/contracts": "*",
+    "zod": "4.6.6"
+  }
+}

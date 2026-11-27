@@ -1,0 +1,22 @@
+{
+  "groups": [
+    { "key": "company", "name": "公司与产品", "blurb": "追踪重点公司、平台和产品的动向" },
+    { "key": "field", "name": "创业方向", "blurb": "按生意形态看：一人公司、Micro SaaS、垂直工具……" },
+    { "key": "genre", "name": "内容类型", "blurb": "按内容看：需求信号、产品案例、增长变现……" }
+  ],
+  "topics": [
+    { "slug": "openai", "name": "OpenAI", "group": "company", "entityId": "openai", "definition": "OpenAI 的模型、产品、定价与生态变化，以及它对一人创业者的可用性。" },
+    { "slug": "anthropic", "name": "Anthropic", "group": "company", "entityId": "anthropic", "definition": "Anthropic 与 Claude 的能力、工具与应用变化。" },
+    { "slug": "google", "name": "Google", "group": "company", "entityId": "google", "aliases": ["Gemini", "DeepMind"], "definition": "Google 与 Gemini 的产品、开发工具和商业化动向。" },
+    { "slug": "indie-hackers", "name": "Indie Hackers", "group": "company", "entityId": "indie-hackers", "definition": "Indie Hackers 上的需求讨论、收入公开与创业复盘。" },
+    { "slug": "product-hunt", "name": "Product Hunt", "group": "company", "entityId": "product-hunt", "definition": "Product Hunt 上的新产品发布、定位与早期反馈。" },
+    { "slug": "y-combinator", "name": "Y Combinator", "group": "company", "entityId": "y-combinator", "definition": "Y Combinator 的创业方法、批次公司与公开案例。" },
+    { "slug": "solo-founder", "name": "一人公司", "group": "field", "tags": ["一人公司", "独立开发"], "definition": "一个人做出产品、获得收入并持续经营的路径与案例。" },
+    { "slug": "micro-saas", "name": "Micro SaaS", "group": "field", "tags": ["Micro SaaS", "SaaS"], "definition": "小而专的订阅产品：需求、定价、获客与留存。" },
+    { "slug": "vertical-tools", "name": "垂直工具", "group": "field", "tags": ["垂直工具"], "definition": "面向具体行业或工种的小工具与产品化服务。" },
+    { "slug": "ai-automation", "name": "AI 自动化", "group": "field", "tags": ["AI 自动化", "Agent"], "definition": "用 Agent 和自动化工作流替代重复劳动的真实场景。" },
+    { "slug": "need-signals", "name": "需求信号", "group": "genre", "tags": ["需求信号", "用户痛点", "产品差评", "社区讨论"], "definition": "用户反复抱怨、主动寻找方案、现有产品没解决好的问题。" },
+    { "slug": "business-cases", "name": "商业案例", "group": "genre", "tags": ["创业案例", "产品发布", "失败/转型"], "definition": "成功、失败和转型的产品与生意，重点看需求来源与商业模式。" },
+    { "slug": "monetization", "name": "增长与变现", "group": "genre", "tags": ["增长获客", "定价/收费", "商业模式"], "definition": "获客渠道、定价、订阅与转化的具体做法。" }
+  ]
+}

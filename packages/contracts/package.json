@@ -1,0 +1,13 @@
+{
+  "name": "@onebizradar/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@onebizradar/industry": "*",
+    "@onebizradar/site": "*",
+    "react-router": "8.4.0"
+  }
+}

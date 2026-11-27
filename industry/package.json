@@ -1,0 +1,8 @@
+{
+  "name": "@onebizradar/industry",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./*.ts"
+  }
+}

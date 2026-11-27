@@ -40,7 +40,7 @@ export default function MyPanel({ opportunityId }: Props) {
         setEntry(data.entry);
         setNote(data.entry?.note ?? "");
         setNextAction(data.entry?.nextAction ?? "");
-        setSaved(data.entry !== null);
+        setSaved(data.entry?.saved === true);
       })
       .catch(() => undefined)
       .finally(() => setReady(true));
@@ -53,7 +53,7 @@ export default function MyPanel({ opportunityId }: Props) {
     try {
       const data = await postJson<{ entry: UserOpportunity | null }>(`/api/my/opportunities/${opportunityId}`, patch, key);
       setEntry(data.entry);
-      setSaved(data.entry !== null);
+      setSaved(data.entry?.saved === true);
       if (data.entry) {
         setNote(data.entry.note);
         setNextAction(data.entry.nextAction);
@@ -72,7 +72,7 @@ export default function MyPanel({ opportunityId }: Props) {
     try {
       const data = await postJson<{ entry: UserOpportunity | null }>(`/api/my/opportunities/${opportunityId}/validations`, form, key);
       setEntry(data.entry);
-      setSaved(true);
+      setSaved(data.entry?.saved === true);
       setForm({ ...EMPTY });
       setAdding(false);
     } catch {
@@ -105,7 +105,7 @@ export default function MyPanel({ opportunityId }: Props) {
               value={status}
               disabled={!ready || busy}
               onChange={(event) => send({ researchStatus: event.target.value })}
-              className="rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-caption text-ink-2 disabled:opacity-50"
+              className="rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-caption text-ink-2 disabled:opacity-50"
             >
               {RESEARCH_STATUS.map((s) => (
                 <option key={s.key} value={s.key}>
@@ -130,7 +130,7 @@ export default function MyPanel({ opportunityId }: Props) {
             onChange={(event) => setNextAction(event.target.value)}
             onBlur={() => nextAction !== (entry?.nextAction ?? "") && send({ nextAction })}
             placeholder="这周要做的一件事"
-            className="mt-1 w-full rounded-md border border-line-soft bg-bg px-2.5 py-1.5 text-ui-label text-ink placeholder:text-ink-4 disabled:opacity-50"
+            className="mt-1 w-full rounded-control border border-line-soft bg-bg px-2.5 py-1.5 text-ui-label text-ink placeholder:text-ink-4 disabled:opacity-50"
           />
         </label>
         <label className="block sm:row-span-2">
@@ -142,7 +142,7 @@ export default function MyPanel({ opportunityId }: Props) {
             onBlur={() => note !== (entry?.note ?? "") && send({ note })}
             rows={4}
             placeholder="想到什么写什么：谁可能是客户、顾虑在哪、要不要放弃"
-            className="mt-1 w-full resize-y rounded-md border border-line-soft bg-bg px-2.5 py-1.5 text-ui-label leading-[1.7] text-ink placeholder:text-ink-4 disabled:opacity-50"
+            className="mt-1 w-full resize-y rounded-control border border-line-soft bg-bg px-2.5 py-1.5 text-ui-label leading-[1.7] text-ink placeholder:text-ink-4 disabled:opacity-50"
           />
         </label>
       </div>
@@ -166,7 +166,7 @@ export default function MyPanel({ opportunityId }: Props) {
               <select
                 value={form.method}
                 onChange={(event) => setForm({ ...form, method: event.target.value })}
-                className="mt-0.5 w-full rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
+                className="mt-0.5 w-full rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
               >
                 {VALIDATION_METHODS.map((m) => (
                   <option key={m} value={m}>
@@ -182,7 +182,7 @@ export default function MyPanel({ opportunityId }: Props) {
                   type="date"
                   value={form.date}
                   onChange={(event) => setForm({ ...form, date: event.target.value })}
-                  className="mt-0.5 w-full rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
+                  className="mt-0.5 w-full rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
                 />
               </label>
               <label className="block">
@@ -192,7 +192,7 @@ export default function MyPanel({ opportunityId }: Props) {
                   min={0}
                   value={form.contacts}
                   onChange={(event) => setForm({ ...form, contacts: Number(event.target.value) || 0 })}
-                  className="mt-0.5 w-full rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
+                  className="mt-0.5 w-full rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
                 />
               </label>
             </div>
@@ -202,7 +202,7 @@ export default function MyPanel({ opportunityId }: Props) {
                 value={form.feedback}
                 onChange={(event) => setForm({ ...form, feedback: event.target.value })}
                 rows={2}
-                className="mt-0.5 w-full resize-y rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label leading-[1.7] text-ink"
+                className="mt-0.5 w-full resize-y rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label leading-[1.7] text-ink"
               />
             </label>
             <label className="block sm:col-span-2">
@@ -211,7 +211,7 @@ export default function MyPanel({ opportunityId }: Props) {
                 value={form.result}
                 onChange={(event) => setForm({ ...form, result: event.target.value })}
                 rows={2}
-                className="mt-0.5 w-full resize-y rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label leading-[1.7] text-ink"
+                className="mt-0.5 w-full resize-y rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label leading-[1.7] text-ink"
               />
             </label>
             <label className="block">
@@ -220,7 +220,7 @@ export default function MyPanel({ opportunityId }: Props) {
                 value={form.decision}
                 onChange={(event) => setForm({ ...form, decision: event.target.value })}
                 placeholder="继续 / 调整 / 放弃"
-                className="mt-0.5 w-full rounded-md border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
+                className="mt-0.5 w-full rounded-control border border-line-soft bg-bg px-2 py-1 text-ui-label text-ink"
               />
             </label>
             <label className="flex items-center gap-2 self-end pb-1 text-ui-caption text-ink-3">

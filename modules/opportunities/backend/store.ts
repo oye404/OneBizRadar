@@ -254,14 +254,15 @@ export async function saveExtraction(
 
 export async function getUserOpportunities(userKey: string): Promise<Array<{ entry: UserOpportunity; opportunity: Opportunity }>> {
   const rows = await sql<Row[]>`
-    SELECT u.research_status, u.note, u.next_action, u.validations, u.saved_at, u.updated_at, o.*
+    SELECT u.research_status, u.note, u.next_action, u.validations, u.saved, u.saved_at, u.updated_at, o.*
     FROM user_opportunities u JOIN opportunities o ON o.id = u.opportunity_id
-    WHERE u.user_key = ${userKey} AND o.visibility = 'public'
+    WHERE u.user_key = ${userKey} AND u.saved AND o.visibility = 'public'
     ORDER BY u.updated_at DESC
     LIMIT 200`;
   return rows.map((row) => ({
     entry: {
       opportunityId: Number(row.id),
+      saved: row.saved === true,
       researchStatus: row.research_status as UserOpportunity["researchStatus"],
       note: String(row.note ?? ""),
       nextAction: String(row.next_action ?? ""),
@@ -279,6 +280,7 @@ export async function getUserEntry(userKey: string, opportunityId: number): Prom
   if (!row) return null;
   return {
     opportunityId,
+    saved: row.saved === true,
     researchStatus: row.research_status as UserOpportunity["researchStatus"],
     note: String(row.note ?? ""),
     nextAction: String(row.next_action ?? ""),
@@ -293,14 +295,18 @@ export async function saveUserState(
   opportunityId: number,
   patch: { researchStatus?: string; note?: string; nextAction?: string; saved?: boolean },
 ): Promise<void> {
+  // 取消收藏只翻掉 saved：备注、状态和验证记录是读者自己的研究数据，留在原处。
   if (patch.saved === false) {
-    await sql`DELETE FROM user_opportunities WHERE user_key = ${userKey} AND opportunity_id = ${opportunityId}`;
+    await sql`
+      UPDATE user_opportunities SET saved = false, updated_at = now()
+      WHERE user_key = ${userKey} AND opportunity_id = ${opportunityId}`;
     return;
   }
   await sql`
-    INSERT INTO user_opportunities (user_key, opportunity_id, research_status, note, next_action)
-    VALUES (${userKey}, ${opportunityId}, ${patch.researchStatus ?? "to-research"}, ${patch.note ?? ""}, ${patch.nextAction ?? ""})
+    INSERT INTO user_opportunities (user_key, opportunity_id, research_status, note, next_action, saved)
+    VALUES (${userKey}, ${opportunityId}, ${patch.researchStatus ?? "to-research"}, ${patch.note ?? ""}, ${patch.nextAction ?? ""}, ${patch.saved ?? true})
     ON CONFLICT (user_key, opportunity_id) DO UPDATE SET
+      saved = COALESCE(${patch.saved ?? null}, user_opportunities.saved),
       research_status = COALESCE(${patch.researchStatus ?? null}, user_opportunities.research_status),
       note = COALESCE(${patch.note ?? null}, user_opportunities.note),
       next_action = COALESCE(${patch.nextAction ?? null}, user_opportunities.next_action),

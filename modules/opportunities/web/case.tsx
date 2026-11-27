@@ -1,7 +1,8 @@
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { SITE } from "@onebizradar/site";
 import { loadOr404 } from "../../../apps/web/app/lib/api.server";
 import { pageMeta } from "../../../apps/web/app/lib/seo";
+import { Link } from "../../../apps/web/app/lib/link";
 import { fullDate, outcomeLabel, type ProductCase } from "./shared";
 
 interface Data {

@@ -1,6 +1,6 @@
 import { SITE } from "@onebizradar/site";
-import { useLoaderData } from "react-router";
-import { adminPageGet } from "../../../../apps/web/app/lib/admin.server";
+import { data, useLoaderData } from "react-router";
+import { adminPageGet, GRAY_HEADERS } from "../../../../apps/web/app/lib/admin.server";
 import { AdminPage, Badge, Card, DataTable, Empty, Time } from "../../../../apps/web/app/features/admin/ui";
 import { outcomeLabel, type ProductCase } from "../shared";
 
@@ -12,7 +12,7 @@ interface Data {
 
 export async function loader({ request }: { request: Request }) {
   const { entries } = await adminPageGet<Data>(request, "/api/admin/cases?limit=200");
-  return { entries };
+  return data({ entries }, { headers: GRAY_HEADERS });
 }
 
 export function meta() {

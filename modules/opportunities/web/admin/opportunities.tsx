@@ -1,8 +1,8 @@
 import { SITE } from "@onebizradar/site";
-import { useLoaderData, useNavigate } from "react-router";
-import { adminGet, adminPageGet } from "../../../../apps/web/app/lib/admin.server";
+import { data, useLoaderData } from "react-router";
+import { adminGet, adminPageGet, GRAY_HEADERS } from "../../../../apps/web/app/lib/admin.server";
 import { AdminPage, Badge, Button, Card, DataTable, Empty, Time } from "../../../../apps/web/app/features/admin/ui";
-import { Link } from "../../../../apps/web/app/lib/link";
+import { Link, useNavigate } from "../../../../apps/web/app/lib/link";
 import { EVIDENCE, SYSTEM_STATUS, categoryLabel, type Opportunity } from "../shared";
 import { AdminError, adminFetch } from "./client";
 import { useState } from "react";
@@ -22,7 +22,7 @@ interface Data {
 export async function loader({ request }: { request: Request }) {
   const me = await adminGet<{ name: string; csrf: string }>(request, "/api/admin/me");
   const { entries } = await adminPageGet<{ entries: Row[] }>(request, "/api/admin/opportunities?limit=200");
-  return { me, entries };
+  return data({ me, entries }, { headers: GRAY_HEADERS });
 }
 
 export function meta() {

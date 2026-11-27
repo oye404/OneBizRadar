@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import { SITE } from "@onebizradar/site";
 import { loadOr404 } from "../../../apps/web/app/lib/api.server";
 import { pageMeta } from "../../../apps/web/app/lib/seo";
+import { Link } from "../../../apps/web/app/lib/link";
 import MyPanel from "./MyPanel";
 import {
   EVIDENCE,

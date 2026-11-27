@@ -126,6 +126,8 @@ export interface ValidationRecord {
 
 export interface UserOpportunity {
   opportunityId: number;
+  /** 是否还在「我的机会」列表里；取消收藏只翻掉它，备注和验证记录保留。 */
+  saved: boolean;
   researchStatus: ResearchStatus;
   note: string;
   nextAction: string;

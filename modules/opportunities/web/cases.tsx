@@ -1,7 +1,8 @@
-import { Link, useLoaderData, useSearchParams } from "react-router";
+import { useLoaderData, useSearchParams } from "react-router";
 import { SITE } from "@onebizradar/site";
 import { apiGet } from "../../../apps/web/app/lib/api.server";
 import { pageMeta } from "../../../apps/web/app/lib/seo";
+import { Link } from "../../../apps/web/app/lib/link";
 import { fullDate, groupByDay, outcomeLabel, type ProductCase } from "./shared";
 
 interface Data {

@@ -1,9 +1,9 @@
 // 我的机会：收藏过的机会、自己的研究状态与验证记录。
 // 数据按浏览器里的匿名设备键取，服务端不认人，只认这个键；所以页面在浏览器里加载。
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
 import { SITE } from "@onebizradar/site";
 import { pageMeta } from "../../../apps/web/app/lib/seo";
+import { Link } from "../../../apps/web/app/lib/link";
 import { RESEARCH_STATUS, SYSTEM_STATUS, categoryLabel, fullDate, type Opportunity, type UserOpportunity } from "./shared";
 import { ensureUserKey, getJson } from "./client";
 

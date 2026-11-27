@@ -1,4 +1,5 @@
 // 机会模块网页共用的常量与类型。类型只做类型导入，不会把后端代码带进浏览器包。
+import { beijingDate, beijingDay as engineBeijingDay } from "@onebizradar/contracts/time";
 import type { Opportunity, ProductCase, Signal, UserOpportunity, ValidationPlan, ValidationRecord } from "../backend/schema.ts";
 
 export type { Opportunity, ProductCase, Signal, UserOpportunity, ValidationPlan, ValidationRecord };
@@ -57,17 +58,19 @@ export const VALIDATION_METHODS = [
 export const outcomeLabel = (outcome: string): string =>
   outcome === "failure" ? "已失败" : outcome === "pivot" ? "已转型" : "已跑通";
 
-/** 北京时间的日期，用于按天分组。 */
+/** 北京时间的日期（“11月27日”），用于按天分组。换算只在 contracts/time.ts 里做。 */
 export function beijingDay(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", month: "long", day: "numeric" }).format(date);
+  return engineBeijingDay(date);
 }
 
+/** 北京时间的完整日期（“2026年11月27日”）。 */
 export function fullDate(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "long", day: "numeric" }).format(date);
+  const day = beijingDate(date);
+  return `${Number(day.slice(0, 4))}年${Number(day.slice(5, 7))}月${Number(day.slice(8, 10))}日`;
 }
 
 /** 按发布日分组，最近的在前。 */

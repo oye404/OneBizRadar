@@ -1,6 +1,6 @@
 import { SITE } from "@onebizradar/site";
-import { useLoaderData, useRevalidator } from "react-router";
-import { adminGet, adminPageGet } from "../../../../apps/web/app/lib/admin.server";
+import { data, useLoaderData, useRevalidator } from "react-router";
+import { adminGet, adminPageGet, GRAY_HEADERS } from "../../../../apps/web/app/lib/admin.server";
 import { AdminPage, Badge, Button, Card, Empty, Field, KV, Select, Stat, Time } from "../../../../apps/web/app/features/admin/ui";
 import { Link } from "../../../../apps/web/app/lib/link";
 import { EVIDENCE, SYSTEM_STATUS, categoryLabel, outcomeLabel, type Opportunity, type ProductCase, type Signal, type ValidationRecord } from "../shared";
@@ -17,8 +17,8 @@ interface Data {
 
 export async function loader({ request, params }: { request: Request; params: { id?: string } }) {
   const me = await adminGet<{ name: string; csrf: string }>(request, "/api/admin/me");
-  const data = await adminPageGet<Omit<Data, "me">>(request, `/api/admin/opportunities/${params.id ?? ""}`);
-  return { me, ...data };
+  const page = await adminPageGet<Omit<Data, "me">>(request, `/api/admin/opportunities/${params.id ?? ""}`);
+  return data({ me, ...page }, { headers: GRAY_HEADERS });
 }
 
 export function meta({ data }: { data?: Data }) {

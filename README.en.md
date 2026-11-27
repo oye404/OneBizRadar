@@ -1,21 +1,14 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-    <img src="docs/assets/banner-light.png" alt="OneBizRadar: every field can have its own OneBizRadar. Many sources flow into the selection in the middle, which then branches out to law, HR, finance and other fields" width="100%">
-  </picture>
+  <b>OneBiz Radar</b><br>
+  Discover and validate one-person business opportunities, worldwide<br>
+  <sub>Discover real demand. Study what makes money. Validate before you build.</sub>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-176b75?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/license-MIT-176b75?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/Node.js-24-176b75?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24">
   <img src="https://img.shields.io/badge/PostgreSQL-17-176b75?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 17">
   <img src="https://img.shields.io/badge/Docker-Compose-176b75?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
-  <a href="https://onebizradar.news"><img src="https://img.shields.io/badge/live%20site-onebizradar.news-202a30?style=flat-square" alt="Live site onebizradar.news"></a>
-</p>
-
-<p align="center">
-  <b>A website framework that finds the news and writes the daily briefing by itself.</b><br>
-  Swap in your own sources and your own know-how for what matters, and it becomes the news site for your field.
 </p>
 
 <p align="center">
@@ -24,168 +17,99 @@
 
 <p align="center">
   <a href="#run-it">Run it</a> ·
-  <a href="#make-it-your-field">Make it your field</a> ·
   <a href="#how-it-works">How it works</a> ·
+  <a href="#what-this-site-adds">What this site adds</a> ·
   <a href="#documentation">Documentation</a> ·
-  <a href="https://github.com/oye404/OneBizRadar/discussions">Discussions</a>
+  <a href="#the-framework-upstream">The framework upstream</a>
 </p>
 
 <br>
 
 ## What this is
 
-[OneBizRadar](https://onebizradar.news) is an AI news site I built. Every day it collects material from a set of sources. A language model screens every item, then scores the promising ones twice, independently, to pick what is really worth reading, and writes a headline and a summary for each. Reports of the same story from different sources are clustered into one event, and events are ranked by how many sources are talking about them. Every morning it publishes a daily briefing.
+OneBiz Radar is a discovery and validation platform for solo founders and one-person companies. Every day it collects material from a set of sources — real user discussions, product complaints, indie-hacker case studies, changes in AI capabilities. A language model screens every item, then scores the promising ones twice, independently, and writes a Chinese headline and summary for each. Reports of the same story from different sources are clustered into one event. From the demand signals it distils **business opportunities**: evidence of demand, commercial viability and solo-founder feasibility, plus an evidence level, what is still unknown, and how to validate the opportunity. Readers can save opportunities, track their own research progress and record validation results.
 
-This repository is its engine and framework: the website, the admin, the selection pipeline, the clustering and heat algorithms, and **the full text of every prompt and every selection threshold**.
+The site is organised into four top-level categories: **opportunities, AI in practice, product cases, and growth & monetisation**. A daily briefing ships every morning, a weekly on Mondays, a monthly on the 1st.
 
-## Why open source
-
-Over the past half year, many friends working in law, HR, finance and precious metals have asked me whether I could build one for their field.
-
-I can't. I don't know your field. I don't know which sources are useful, or what kind of news counts as news to you.
-
-But you do.
-
-Since I can't do it for everyone, I'm handing the spark to all of you.
-
-## Before you start
-
-- **The interface and everything the site writes are in Chinese.** The prompts in [`industry/prompts/`](industry/prompts/) set the output language; the interface text is in [`site/site.ts`](site/site.ts) and in the code. To run it in another language, ask your agent to translate those (see [Make it your field](#make-it-your-field)). The other documents in this repository are in Chinese too; coding agents read them without trouble.
-- **I'm not a professional developer.** I started out as a designer, and half a year ago I could barely read code. I rewrote this codebase together with AI. It is much cleaner than before, but there are surely parts that aren't written well. Issues are welcome. I may not reply quickly, and I apologise in advance.
-- **This is OneBizRadar's engine.** It is the same engine code that runs OneBizRadar in production, exported directly from it, not a carefully polished general-purpose framework. I'll try to bring OneBizRadar's updates over, but I can't promise every one. Features that only make sense for AI, such as the model leaderboard, the Codex reset monitor and the milestone timelines on topic pages, stay on OneBizRadar, along with the installable Agent Skill files and OneBizRadar's own operations tools; here, agents come in through MCP and the site's `/agent` page.
-- **OneBizRadar's source list and operating data are not included.** The repository ships 18 public AI news sources as a demo, enough to run it and see what it does. The real sources should be your own field's.
-- **Please don't use OneBizRadar's name or logo.** Put your own name on it, and it's your site.
+This repository is the complete implementation: the website, the admin, the opportunities module (`modules/opportunities/`), the selection pipeline, the clustering and heat algorithms, and the full text of every prompt and every selection threshold. The engine is built on the open-source framework [OneBizRadar](https://github.com/oye404/OneBizRadar); the site's industry configuration (`site/`, `industry/`) has been replaced with OneBiz Radar's own.
 
 ## How it works
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-dark.png">
-  <img src="docs/assets/how-light.png" alt="Six stages: collect, pre-screen, score twice, write, cluster, heat and publish" width="100%">
-</picture>
-
-An item comes in from a source, is checked for duplicates, and pre-screened. Items that might matter are scored twice, independently, get a headline and a summary, are clustered with other reports into an event, and count toward its heat. X posts with no text or only links keep their original links and media without a writing or translation model call. An item enters the selection only if its score clears the threshold and it doesn't repeat news already selected. The daily briefing is compiled from the day's top stories by rule; weekly and monthly reports are compiled from the dailies. Every step's prompt is in [`industry/prompts/`](industry/prompts/), so changing the standard doesn't mean changing code. See [Selection and calibration](docs/selection.md).
+Material arrives from a source, is deduplicated, then pre-screened. Promising items get two independent scores, a Chinese headline and summary, are clustered with other reports of the same event, and feed the heat ranking. An X post without text or with only a link keeps the original link and images, without calling the writing or translation models. An item enters the selection only when its score clears the threshold and it is not a repeat of something already selected; the daily briefing is then composed by rule, and the weekly and monthly are compiled from dailies. Every prompt lives in [`industry/prompts/`](industry/prompts/) — change the standards without touching code. See [Selection and calibration](docs/selection.md).
 
 ### Clustering and heat
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cluster-dark.png">
-  <img src="docs/assets/cluster-light.png" alt="Reports from five sources cluster into one event, and the event enters the current trending list" width="100%">
-</picture>
+One story: the official post, ten media rewrites, a day of arguing on X — the reader sees it once. The framework clusters them into one **event**: candidates are found among the last two weeks by embedding similarity of headline and summary (or word overlap without an embedding service), a model judges same event / follow-up / different events, unsure cases merge, and a second model reviews before writing (the reviewer can be a different model, `GROUP_REVIEW_MODEL`).
 
-The same thing happens once: the official site posts it, ten outlets repeat it, X argues about it all day. Readers only need to see it once. OneBizRadar clusters these into one **event**. It looks for candidates from the past two weeks by embedding the headline and summary (or, without an embedding service, by text overlap), then asks a model whether they are the same story, a follow-up, or two different stories. When in doubt it merges, and before writing, a model reviews the merge again (the review can use a different provider; set `GROUP_REVIEW_MODEL`).
+**Heat** counts events, not articles: within 48 hours each independent source counts once, halved after 24 hours. Repeated fetching doesn't inflate it, and one outlet publishing ten pieces counts once — what rises to the top is what many people are actually talking about.
 
-**Heat** is computed per event, not per article: within 48 hours, each independent source counts once, halving every 24 hours. Repeated fetches don't add up, and one outlet posting ten articles still counts once, so what ranks at the top is what many people are really talking about.
+### How opportunities are distilled
 
-### Speed
+Once a day (or on demand from the admin), a model distils three things from the recent selection into the opportunities module's own tables:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/perf-dark.png">
-  <img src="docs/assets/perf-light.png" alt="Measured on OneBizRadar in production: pages 10 ms median, 95% within 50 ms; API 6 ms median, 95% within 12 ms; article pages 95% within 14 ms" width="100%">
-</picture>
+1. **Need signals**: who runs into which problem, how strong it is, and the evidence in the original text.
+2. **Business opportunities**: target users, scenario, pain, demand evidence, competitors and their gaps, a business-model hypothesis, how a solo founder enters, acquisition channels — and **unknowns and open questions**. Evidence has four levels (E1 real payments or operating data → E4 mostly trend extrapolation); the system status only advances through evidence review, and AI never marks an opportunity "validated".
+3. **Product cases**: businesses others have already built — successes, failures, pivots — with facts, inferences and unknowns kept apart.
+
+The target is 3–5 opportunities a day; when quality falls short, fewer ship. Nothing is padded to hit the number.
 
 ## What you get
 
 | | |
 |---|---|
-| **Six kinds of sources** | RSS, web listing pages, JSON APIs, X accounts, WeChat Official Accounts, and content your own scripts push in. Sources come in three tiers (official first-hand; official and semi-official accounts; media and individuals), each with its own selection threshold. Fetch frequency adjusts to how often a source publishes |
-| **Selection** | A pre-screen, then two independent scores on the same rubric, then a threshold set by the source's tier. One piece of news takes one slot; the same news reworded doesn't get in. All prompts and thresholds are public and editable; calibrate them in SelectBench with samples you labelled yourself |
-| **Writing** | Headlines, answer-first summaries, reasons to read, full translation of foreign-language text; categories, tags and news facts extracted separately; guards against the model putting companies the original never mentioned into a headline |
-| **Clustering** | Reports of the same story from different sources become one event, with follow-ups under the same event and an overview on the event page. Follow-ups and the report timeline switch together between newest first and oldest first. Manual corrections to clustering are never overwritten |
-| **Trending** | Heat per event: the more independent sources, the higher, and discussion on X counts too. Compared with six hours earlier, fast risers are marked rising and newcomers are marked new |
-| **Daily, weekly and monthly reports** | A daily briefing every day (08:00 by default), compiled from the day's top stories by rule: one entry per story, a story already covered returns only when it has news, and no model is called. A weekly report every Monday and a monthly report on the 1st (10:00 and 10:30 by default), compiled from the dailies; the model writes only the overview and section introductions. Change the times in `EDITION_TIMES` in `site/site.ts` |
-| **Topics and search** | Topic pages of three kinds: companies, directions and content formats; search over headlines and summaries, and full-text relevance search |
-| **Reading preferences** | Light and dark appearance, with the site's default font or the browser's default font. Saved items and reading preferences stay on the device and can be exported and imported as a backup |
-| **For agents** | RSS (selection, everything, full text, daily, weekly, monthly), a public API, MCP, Agent Markdown and `llms.txt`: the same content for people and for agents |
-| **Admin** | Source management and trial fetches, content diagnostics and manual score corrections, selection evaluation, a separate model for each step, budget breakers for paid services, run history and alerts |
-
-## A quick look
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/shots-dark.png">
-  <img src="docs/assets/shots-light.png" alt="The daily selection on the home page, and the river of sources on the about page" width="100%">
-</picture>
-
-<p align="center"><sub>Screenshots from a local site running on the demo sources, under the default name OneBizRadar.</sub></p>
+| **Six kinds of sources** | RSS, web lists, JSON endpoints, X accounts, WeChat official accounts, and pushes from your own scripts. Sources come in three tiers (first-party official, official accounts and quasi-official, media and individuals) with different thresholds; fetch frequency adapts to output |
+| **Selection** | Pre-screening, two independent scores against one standard, admission by tier threshold; a story takes one slot, paraphrased repeats don't get in |
+| **Writing** | Chinese headlines, answer-first summaries, an opportunity note, full translation of foreign text; category, tags and the news fact are extracted separately; the model cannot write a company into a headline the source never names |
+| **Clustering** | The same event from different sources becomes one event with follow-ups attached and an overview on the event page; human corrections of the grouping are never overwritten |
+| **Daily, weekly, monthly** | The daily is composed by rule, without a model; the weekly and monthly are compiled from dailies, with a model writing only the overview and section intros |
+| **Opportunity library** | Solo-founder opportunities distilled daily from need signals, each with its own page: three-dimension analysis, evidence level, unknowns, validation plan |
+| **Product cases** | Successes, failures and pivots, with business-model and acquisition analysis, facts and inferences apart |
+| **My opportunities** | Save opportunities, research status, notes, next actions, validation records; an anonymous device key, no sign-up, the data lives in the reader's own browser |
+| **Admin** | Opportunity management, evidence review, need-signal and case management, validation records; source management with trial fetches, human corrections, a model per step, budget circuit breakers, run logs and alerts |
+| **For agents** | RSS (selected, all, full text, daily, weekly, monthly), a public API, MCP, Agent Markdown, `llms.txt` — the same content for people and for agents |
 
 ## Run it
 
-To create your own independent site, click [Use this template](https://github.com/oye404/OneBizRadar/generate) and clone the repository it creates. To keep merging upstream updates or to contribute, fork it instead. The commands below are for trying it out directly.
-
-You need [Docker](https://docs.docker.com/get-started/get-docker/), [Node.js 24](https://nodejs.org/en/download) (to run `init-env`, which generates the configuration), and an API key for any OpenAI-compatible model API (DeepSeek, Qwen, Zhipu GLM and so on).
-
-`init-env` configures DeepSeek by default. For another provider, change `LLM_BASE_URL`, `LLM_MODEL` and `LLM_EXTRA_JSON` in `.env`, following the examples in `.env.example`. With a reasoning model (one that thinks before answering), also set `LLM_REASONING_TOKENS` to leave output room for the reasoning.
+You need [Docker](https://docs.docker.com/get-started/get-docker/), [Node.js 24](https://nodejs.org/en/download) (to run `init-env` and generate the config), and an OpenAI-compatible model API key (DeepSeek, Qwen, GLM and others all work).
 
 ```bash
-git clone https://github.com/oye404/OneBizRadar.git onebizradar
-cd onebizradar
+git clone <this repository> onebiz-radar
+cd onebiz-radar
 node scripts/init-env.ts --llm-key <your model API key>
 docker compose up -d --build
 ```
 
-Open <http://localhost:3000>. The admin is at `/admin`, and the admin password is `ADMIN_PASSWORD` in `.env`. Content starts to appear after a minute or two, and the first import takes about half an hour to process.
+Open <http://localhost:3000>. The admin is at `/admin`; its password is `ADMIN_PASSWORD` in `.env`. The first start imports the demo sources (`industry/sources.json`); content appears within a couple of minutes, and the first opportunities are distilled by the scheduled task (or from the admin) after the day's material has been processed.
 
-For machines without Node, servers in mainland China, domains and HTTPS, or running directly on Linux or macOS without Docker (WSL2 on Windows), see [Deployment](docs/deploy.md).
+For a machine without Node, servers in mainland China, domains and HTTPS, or running without Docker, see [Deployment](docs/deploy.md) (in Chinese). Running the tests locally is described in [Architecture](docs/architecture.md) and [`AGENTS.md`](AGENTS.md), both in Chinese.
 
-Once the site is up, `/agent` lets you copy how to connect over MCP, RSS or the API; agents that can only read web pages start from `/api/v1/agent`; the API description is at `/openapi-v1.json`.
+## Making it your business
 
-## Make it your field
-
-The easiest way: open your coding agent (Claude Code or Codex both work), give it this repository, and say:
+The engine doesn't care about the field. Swap [`site/`](site/) (name, copy, branding) and [`industry/`](industry/) (categories, sources, prompts, thresholds) for your own field and the code mostly stays untouched — the steps are in [customisation](docs/customize.md) (in Chinese). With an agent such as Claude Code or Codex, hand it the repository and say:
 
 ```text
-Please read AGENTS.md and docs/customize.md, and turn this site into a news site for the "XX" field.
-What I care about: … (the sources you want to watch, what news you think matters and what doesn't; the more specific the better).
-If the site should be in English (or another language), also translate the interface text and rewrite the prompts in industry/prompts/ to write in that language.
-When you're done, run npm run typecheck, npm test and node scripts/smoke.ts, and tell me which decisions are still mine to make.
+Please read AGENTS.md and docs/customize.md, and turn this site into a news/opportunity site for the "XX" field.
+What I care about is: ... (which sources to watch, what counts as important, what is noise — the more specific the better).
+When done, run npm run typecheck, npm test and node scripts/smoke.ts, and tell me which decisions are still mine to make.
 ```
-
-Nearly everything to change is in the [`site/`](site/) and [`industry/`](industry/) folders; the code itself mostly stays as it is:
-
-| File | What to change |
-|---|---|
-| `site/site.ts` | Site name, field terms, publishing times, home page copy, about page, the wording on items and reports, the categories of the public interfaces |
-| `industry/taxonomy.ts`, `industry/topics.json` | Categories, tags, topics |
-| `industry/sources.json` | The sources imported on first start |
-| `industry/prompts/` | The selection standard and the writing requirements. **Your field's know-how goes here** |
-| `industry/selection.ts` | Selection thresholds |
-| `site/models.ts` | Which model each step uses by default (optional: otherwise every step uses the one in `.env`) |
-| `site/brand/`, `site/pages/`, `site/public/`, `site/changelog.json` | Icons and logo, terms of use and privacy notice, files served from the site root such as `robots.txt`, the changelog |
-| `modules/` | Features the framework doesn't have and only your site needs, as modules; see “模块” in [Architecture](docs/architecture.md#模块) |
-
-What is most worth your time is the scoring rubric (`industry/prompts/selection-score.md`) and the thresholds: take one or two hundred items you labelled yourself, run them through `scripts/eval-selection.ts`, see how accurately it selects, and go back and adjust. How to do it is in [Selection and calibration](docs/selection.md).
 
 ## Documentation
 
-The documents below are in Chinese.
-
 | Document | Contents |
 |---|---|
-| [Make it your field](docs/customize.md) | Site name, categories, topics, sources, prompts, thresholds, models, brand, step by step |
-| [Sources](docs/sources.md) | How to configure the six kinds of sources, tiers and full text, fetch frequency, older articles and archives, a fixed starting point with `publishedAfter`, the external push interface |
-| [Selection and calibration](docs/selection.md) | How an item becomes a selection and goes into the daily, weekly and monthly reports, and how to calibrate with your own samples |
-| [Event grouping and relation evaluation](docs/grouping.md) | How relations between events are judged, and how to evaluate with your own labelled pairs |
-| [Overview evaluation](docs/story-digest-evaluation.md) | Before changing the event overview prompt, how to compare versions side by side on the same events |
-| [Deployment](docs/deploy.md) | Docker, domains and HTTPS, mainland China, updates, backups, what it costs, and running on Linux or macOS (WSL2 on Windows) without Docker |
-| [Architecture](docs/architecture.md) | Three processes, the rules that don't change, directories, modules, database migrations, public outputs, tests |
+| [Make it your field](docs/customize.md) | Name, categories, topics, sources, prompts, thresholds, models, branding — step by step |
+| [Sources](docs/sources.md) | The six source kinds, tiers and full text, fetch frequency, external push |
+| [Selection and calibration](docs/selection.md) | How an item becomes a selection and lands in the briefings; calibrating with your own samples |
+| [Event grouping](docs/grouping.md) | How event relations are judged; evaluating with your own labelled pairs |
+| [Deployment](docs/deploy.md) | Docker, domains and HTTPS, mainland China, updates, backups, costs |
+| [Architecture](docs/architecture.md) | The three processes, the invariants, the directories, modules, migrations, public outlets, tests |
 
-Stack: Node.js 24 · TypeScript · React Router (server-side rendering) · Fastify · PostgreSQL · pg-boss · Tailwind CSS · Docker Compose.
+The stack: Node.js 24 · TypeScript · React Router (server-side rendering) · Fastify · PostgreSQL · pg-boss · Tailwind CSS · Docker Compose.
 
-## Community and contributing
+## The framework upstream
 
-Questions about deploying and using it go to [Q&A](https://github.com/oye404/OneBizRadar/discussions/categories/q-a), new ideas to [Ideas](https://github.com/oye404/OneBizRadar/discussions/categories/ideas), and you're welcome to share the news site you built for your field in [Show and tell](https://github.com/oye404/OneBizRadar/discussions/categories/show-and-tell). Writing in English is fine.
-
-For a bug or a concrete feature request, [open an issue](https://github.com/oye404/OneBizRadar/issues/new/choose). Before changing code, read the [contributing guide](CONTRIBUTING.md); report security vulnerabilities through the [private reporting channel](SECURITY.md).
-
-## Finally
-
-OneBizRadar was once just a tiny, tiny thought on one of countless late nights.
-
-I don't know what it will be turned into, or how far it will go. But that may be the most romantic thing about open source.
-
-The rest of the road is yours.
-
-<p align="right">— 数字生命卡兹克 (Khazix)</p>
+The engine comes from the open-source framework [OneBizRadar](https://github.com/oye404/OneBizRadar) by [Khazix](https://github.com/KKKKhazix). Framework updates, bug reports and community discussion live in the upstream repository; this site's industry configuration and opportunities module are not part of it. Thank you for open-sourcing the engine.
 
 ## License
 
-The code is under the [MIT License](LICENSE). The OneBizRadar name and logo are not covered by the license. The fonts have their own licenses; see [NOTICE](NOTICE).
+The code is under the [MIT license](LICENSE). The OneBizRadar name and logo are not covered by it; this site mentions them only to credit the engine. The fonts have their own licenses, see [NOTICE](NOTICE).

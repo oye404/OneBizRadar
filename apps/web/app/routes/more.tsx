@@ -13,6 +13,7 @@ import { webModules } from "../site-modules";
 import { pageMeta } from "../lib/seo";
 import { useStarred } from "../lib/local-state";
 import { FontSelect } from "../components/shell/FontSelect";
+import { FontSizeTabs } from "../components/shell/AppearanceSettings";
 import { ThemeSwitch } from "../components/shell/ThemeSwitch";
 import { LanguageSwitch } from "../components/shell/LanguageSwitch";
 import { Filings } from "../components/shell/Filings";
@@ -108,6 +109,10 @@ export default function MorePage() {
             <span className="w-5 text-center text-ink-3" aria-hidden="true">Aa</span>
             <span className="flex-1">{t("字体", "Font")}</span>
             <FontSelect />
+          </li>
+          <li className="flex min-h-[56px] items-center gap-3 px-4 text-ui-body-lg font-medium text-ink">
+            <span className="flex-1">{t("字号", "Font size")}</span>
+            <FontSizeTabs className="w-[170px]" />
           </li>
           {ENGLISH && (
             <li className="flex min-h-[56px] items-center gap-3 px-4 text-ui-body-lg font-medium text-ink">

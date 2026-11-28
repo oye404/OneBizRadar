@@ -1,4 +1,12 @@
 @import "tailwindcss";
+/* Source Han Sans (思源黑体) for the reader font choice: unicode-range subsets, so the browser only
+   fetches the slices a page really uses, and only when the reader selects this font. */
+@import "@fontsource/noto-sans-sc/chinese-simplified-400.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-500.css";
+@import "@fontsource/noto-sans-sc/chinese-simplified-700.css";
+@import "@fontsource/noto-sans-sc/latin-400.css";
+@import "@fontsource/noto-sans-sc/latin-500.css";
+@import "@fontsource/noto-sans-sc/latin-700.css";
 /* Classes also live in the site's logo and changelog drawings (site/brand, site/changelog) and in the
    modules' web code (their other files are not scanned: words in backend code and data would become classes). */
 @source "../../../site/brand";
@@ -27,52 +35,52 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   /* Interface type sizes. Each utility sets only the size; components own their line height. */
-  --text-ui-micro-1: 6.5px;
-  --text-ui-micro-2: 7.5px;
-  --text-ui-micro-3: 8px;
-  --text-ui-micro-4: 8.5px;
-  --text-ui-micro-5: 9px;
-  --text-ui-micro-6: 9.5px;
-  --text-ui-micro-7: 10px;
-  --text-ui-micro-8: 10.5px;
-  --text-ui-caption-sm: 11px;
-  --text-ui-caption-md: 11.5px;
-  --text-ui-caption: 12px;
-  --text-ui-caption-lg: 12.5px;
-  --text-ui-label: 13px;
-  --text-ui-label-lg: 13.5px;
-  --text-ui-body-sm: 14px;
-  --text-ui-body-sm-plus: 14.5px;
-  --text-ui-body: 15px;
-  --text-ui-body-plus: 15.5px;
-  --text-ui-body-lg: 16px;
-  --text-ui-body-xl: 16.5px;
-  --text-ui-subheading-sm: 17px;
-  --text-ui-subheading: 17.5px;
-  --text-ui-heading-sm: 18px;
-  --text-ui-heading-md: 19px;
-  --text-ui-heading: 20px;
-  --text-ui-heading-plus: 21px;
-  --text-ui-heading-lg-sm: 22px;
-  --text-ui-heading-lg-md: 23px;
-  --text-ui-heading-lg: 24px;
-  --text-ui-title-1: 25px;
-  --text-ui-title-2: 26px;
-  --text-ui-title-3: 27px;
-  --text-ui-title-4: 28px;
-  --text-ui-title-5: 30px;
-  --text-ui-title-6: 32px;
-  --text-ui-display-1: 34px;
-  --text-ui-display-2: 36px;
-  --text-ui-display-3: 38px;
-  --text-ui-display-4: 40px;
-  --text-ui-display-5: 44px;
-  --text-ui-display-6: 46px;
-  --text-ui-display-7: 48px;
-  --text-ui-display-8: 56px;
-  --text-ui-display-9: 64px;
-  --text-ui-display-10: 96px;
-  --text-ui-display-11: 170px;
+  --text-ui-micro-1: calc(6.5px * var(--font-scale, 1));
+  --text-ui-micro-2: calc(7.5px * var(--font-scale, 1));
+  --text-ui-micro-3: calc(8px * var(--font-scale, 1));
+  --text-ui-micro-4: calc(8.5px * var(--font-scale, 1));
+  --text-ui-micro-5: calc(9px * var(--font-scale, 1));
+  --text-ui-micro-6: calc(9.5px * var(--font-scale, 1));
+  --text-ui-micro-7: calc(10px * var(--font-scale, 1));
+  --text-ui-micro-8: calc(10.5px * var(--font-scale, 1));
+  --text-ui-caption-sm: calc(11px * var(--font-scale, 1));
+  --text-ui-caption-md: calc(11.5px * var(--font-scale, 1));
+  --text-ui-caption: calc(12px * var(--font-scale, 1));
+  --text-ui-caption-lg: calc(12.5px * var(--font-scale, 1));
+  --text-ui-label: calc(13px * var(--font-scale, 1));
+  --text-ui-label-lg: calc(13.5px * var(--font-scale, 1));
+  --text-ui-body-sm: calc(14px * var(--font-scale, 1));
+  --text-ui-body-sm-plus: calc(14.5px * var(--font-scale, 1));
+  --text-ui-body: calc(15px * var(--font-scale, 1));
+  --text-ui-body-plus: calc(15.5px * var(--font-scale, 1));
+  --text-ui-body-lg: calc(16px * var(--font-scale, 1));
+  --text-ui-body-xl: calc(16.5px * var(--font-scale, 1));
+  --text-ui-subheading-sm: calc(17px * var(--font-scale, 1));
+  --text-ui-subheading: calc(17.5px * var(--font-scale, 1));
+  --text-ui-heading-sm: calc(18px * var(--font-scale, 1));
+  --text-ui-heading-md: calc(19px * var(--font-scale, 1));
+  --text-ui-heading: calc(20px * var(--font-scale, 1));
+  --text-ui-heading-plus: calc(21px * var(--font-scale, 1));
+  --text-ui-heading-lg-sm: calc(22px * var(--font-scale, 1));
+  --text-ui-heading-lg-md: calc(23px * var(--font-scale, 1));
+  --text-ui-heading-lg: calc(24px * var(--font-scale, 1));
+  --text-ui-title-1: calc(25px * var(--font-scale, 1));
+  --text-ui-title-2: calc(26px * var(--font-scale, 1));
+  --text-ui-title-3: calc(27px * var(--font-scale, 1));
+  --text-ui-title-4: calc(28px * var(--font-scale, 1));
+  --text-ui-title-5: calc(30px * var(--font-scale, 1));
+  --text-ui-title-6: calc(32px * var(--font-scale, 1));
+  --text-ui-display-1: calc(34px * var(--font-scale, 1));
+  --text-ui-display-2: calc(36px * var(--font-scale, 1));
+  --text-ui-display-3: calc(38px * var(--font-scale, 1));
+  --text-ui-display-4: calc(40px * var(--font-scale, 1));
+  --text-ui-display-5: calc(44px * var(--font-scale, 1));
+  --text-ui-display-6: calc(46px * var(--font-scale, 1));
+  --text-ui-display-7: calc(48px * var(--font-scale, 1));
+  --text-ui-display-8: calc(56px * var(--font-scale, 1));
+  --text-ui-display-9: calc(64px * var(--font-scale, 1));
+  --text-ui-display-10: calc(96px * var(--font-scale, 1));
+  --text-ui-display-11: calc(170px * var(--font-scale, 1));
   --text-ui-title-fluid: clamp(var(--text-ui-heading-lg), 2.6vw, var(--text-ui-title-6));
 
   /* Semantic colours. */
@@ -220,6 +228,22 @@
   --selection: rgba(18, 63, 53, 0.14);
 }
 
+/* The reader's font size choice (我的 or the sidebar's 更多 menu): a scale over the whole text size
+   system, so every component keeps its proportions. Medium is no attribute and leaves the sizes as
+   designed; small ≈ 14px body, large ≈ 16px. */
+[data-font-size="small"] {
+  --font-scale: 0.92;
+}
+[data-font-size="large"] {
+  --font-scale: 1.07;
+}
+
+/* 思源黑体: the fontsource subsets above, with the site's fallbacks behind them (a font that fails to
+   load falls through to the same stack as the default, and swap keeps the layout while it loads). */
+[data-font="source-han"] {
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "Source Han Sans CN", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
 @media (min-width: 700px) {
   :root {
     --bar-h: 0px;
@@ -253,36 +277,38 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #13191c;
-  --bg-sunk: #182024;
-  --bg-muted: #202a2f;
-  --well: color-mix(in oklab, var(--bg-muted) 60%, transparent);
-  --surface: #1a2226;
-  --surface-2: #1d272b;
-  --raised: #202a2f;
-  --sidebar: #161e21;
-  --daybar: #182024;
-  --ink: #e7eceb;
-  --ink-2: #d2dada;
-  --ink-3: #a5b0b3;
-  --ink-4: #89979d;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.12);
-  --line-soft: rgba(255, 255, 255, 0.06);
-  --accent: #12ccd8;
-  --accent-ink: #2ce2e8;
-  --accent-soft: rgba(18, 204, 216, 0.12);
-  --accent-softer: rgba(18, 204, 216, 0.06);
-  --accent-contrast: #000000;
-  --note: #8fb8a8;
+  /* The dark forest: green-tinted greys with real layer steps (page < sidebar < card), never pure
+     black, hairlines that stay quiet, and the brand green lifted to a soft leaf tone for accents. */
+  --bg: #101c19;
+  --bg-sunk: #20362e;
+  --bg-muted: #1a2b25;
+  --well: color-mix(in oklab, var(--bg-sunk) 70%, transparent);
+  --surface: #1b2d27;
+  --surface-2: #182722;
+  --raised: #1e312a;
+  --sidebar: #14231f;
+  --daybar: #14231f;
+  --ink: #e7f0eb;
+  --ink-2: #cfded6;
+  --ink-3: #a0b5aa;
+  --ink-4: #879c92;
+  --line: #30463b;
+  --line-strong: #3b5447;
+  --line-soft: #273931;
+  --accent: #70b99a;
+  --accent-ink: #8bc9a9;
+  --accent-soft: #29483a;
+  --accent-softer: #22392e;
+  --accent-contrast: #0d211a;
+  --note: #8bc9a9;
   --hot: #d86a52;
-  --hot-soft: rgba(216, 106, 82, 0.12);
+  --hot-soft: rgba(216, 106, 82, 0.14);
   --amber: #d3b26a;
   --amber-ink: #d3b26a;
   --amber-soft: rgba(211, 178, 106, 0.12);
-  --ok: #5fc79a;
-  --ok-soft: rgba(95, 199, 154, 0.12);
-  --ok-ink: #7fd1ad;
+  --ok: #7cc7a3;
+  --ok-soft: rgba(124, 199, 163, 0.12);
+  --ok-ink: #92d3b2;
   --rank-1: #d86a52;
   --rank-2: #d18a5e;
   --rank-3: #d3b26a;
@@ -292,15 +318,15 @@
   --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.35);
   --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.45);
   --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
-  --prose-ink: #d7dfdf;
-  --code-bg: #10151c;
+  --prose-ink: #d9e4de;
+  --code-bg: #101a16;
   --code-keyword: #78dce8;
   --code-string: #a9dc76;
   --code-number: #ffd866;
   --code-title: #ab9df2;
   --code-variable: #fc9867;
   --code-meta: #ff6188;
-  --selection: rgba(18, 204, 216, 0.22);
+  --selection: rgba(112, 185, 154, 0.2);
 }
 
 @layer base {

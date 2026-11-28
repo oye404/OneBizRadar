@@ -12,6 +12,7 @@ export const KEYS = {
   unreadOnly: "onebizradar-unread-only",
   theme: "onebizradar-theme",
   font: "onebizradar-font",
+  fontSize: "onebizradar-font-size",
   changelogSeen: "onebizradar-changelog-seen-version",
   feedbackDraft: "onebizradar-feedback-draft-v1",
   recentSearches: "onebizradar-recent-searches",
@@ -120,6 +121,7 @@ const subscribeRead = subscribeKey(KEYS.read);
 const subscribeUnreadOnly = subscribeKey(KEYS.unreadOnly);
 const subscribeTheme = subscribeKey(KEYS.theme);
 const subscribeFont = subscribeKey(KEYS.font);
+const subscribeFontSize = subscribeKey(KEYS.fontSize);
 const subscribeChangelog = subscribeKey(KEYS.changelogSeen);
 const subscribeRecentSearches = subscribeKey(KEYS.recentSearches);
 
@@ -269,11 +271,13 @@ export function useUnreadOnly(): boolean {
 }
 
 // appearance
-export type FontPreference = "browser" | null;
+export type FontPreference = "browser" | "source-han" | null;
 let unsavedFont: FontPreference | undefined;
 
 export function getFontPreference(): FontPreference {
-  return unsavedFont !== undefined ? unsavedFont : readRaw(KEYS.font) === "browser" ? "browser" : null;
+  if (unsavedFont !== undefined) return unsavedFont;
+  const v = readRaw(KEYS.font);
+  return v === "browser" || v === "source-han" ? v : null;
 }
 
 export function setFontPreference(pref: FontPreference) {
@@ -294,6 +298,26 @@ export function setThemePreference(pref: ThemePreference) {
   invalidate(KEYS.theme);
 }
 
+/** The reader's text size: small or large; nothing stored means medium, the designed scale. */
+export type FontSizePreference = "small" | "large" | null;
+
+export function getFontSizePreference(): FontSizePreference {
+  const v = readRaw(KEYS.fontSize);
+  return v === "small" || v === "large" ? v : null;
+}
+
+export function setFontSizePreference(pref: FontSizePreference) {
+  writeRaw(KEYS.fontSize, pref);
+  applyFontSize(getFontSizePreference());
+  emit(KEYS.fontSize);
+}
+
+/** Puts the size on the page: the document's data-font-size (absent at the designed scale). */
+export function applyFontSize(pref: FontSizePreference = getFontSizePreference()) {
+  if (pref) document.documentElement.setAttribute("data-font-size", pref);
+  else document.documentElement.removeAttribute("data-font-size");
+}
+
 export function resolvedTheme(pref: ThemePreference = getThemePreference()): "light" | "dark" {
   if (pref) return pref;
   try {
@@ -303,7 +327,7 @@ export function resolvedTheme(pref: ThemePreference = getThemePreference()): "li
   }
 }
 
-const THEME_COLOR = { light: "#fafaf6", dark: "#13191c" } as const;
+const THEME_COLOR = { light: "#fafaf6", dark: "#101c19" } as const;
 
 /** Puts a theme on the page: the document's data-theme and the browser's theme colour. */
 export function applyTheme(theme: "light" | "dark", followsSystem: boolean) {
@@ -322,9 +346,13 @@ export function applyTheme(theme: "light" | "dark", followsSystem: boolean) {
 export function useAppearanceSync() {
   const pref = useThemePreference();
   const font = useFontPreference();
+  const fontSize = useFontSizePreference();
   useEffect(() => {
     document.documentElement.setAttribute("data-font", getFontPreference() ?? "system");
   }, [font]);
+  useEffect(() => {
+    applyFontSize(getFontSizePreference());
+  }, [fontSize]);
   useEffect(() => {
     // Read the stored choice itself: during hydration the hook still reports the server's "none".
     const current = getThemePreference();
@@ -356,7 +384,7 @@ export function watchAppearance(onChange: (change: "theme" | "font") => void): (
 }
 
 /** Inline script run before paint so the first frame already has the reader's appearance. */
-export const APPEARANCE_BOOT_SCRIPT = `(function(){var f='system';try{f=localStorage.getItem('${KEYS.font}')==='browser'?'browser':'system'}catch(e){}document.documentElement.setAttribute('data-font',f);try{var t=localStorage.getItem('${KEYS.theme}');if(t==='light'||t==='dark'){var c=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}else{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
+export const APPEARANCE_BOOT_SCRIPT = `(function(){var f='system';try{var r=localStorage.getItem('${KEYS.font}');f=r==='browser'||r==='source-han'?r:'system'}catch(e){}document.documentElement.setAttribute('data-font',f);try{var z=localStorage.getItem('${KEYS.fontSize}');if(z==='small'||z==='large')document.documentElement.setAttribute('data-font-size',z)}catch(e){}try{var t=localStorage.getItem('${KEYS.theme}');if(t==='light'||t==='dark'){var c=t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}';document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=c})}else{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();`;
 
 // changelog red dot
 function getChangelogSeen(): string | null {
@@ -411,7 +439,7 @@ export interface ExportBundle {
   starred: LocalStarredItem[];
   read: string[];
   theme: "light" | "dark" | "auto" | null;
-  font?: "system" | "browser";
+  font?: "system" | "browser" | "source-han";
 }
 
 export function exportBundle(): ExportBundle {
@@ -508,7 +536,7 @@ function mergeLocalData(incoming: { starred: unknown[]; read: unknown[]; theme: 
   if (!getThemePreference() && (incoming.theme === "light" || incoming.theme === "dark")) {
     themeApplied = writeRaw(KEYS.theme, incoming.theme);
   }
-  const fontApplied = !getFontPreference() && incoming.font === "browser" && writeRaw(KEYS.font, "browser");
+  const fontApplied = !getFontPreference() && (incoming.font === "browser" || incoming.font === "source-han") && writeRaw(KEYS.font, incoming.font);
   cache.clear();
   emit();
   return { starredAdded: accepted.length, starredSkipped, readAdded: readFailed ? 0 : Math.min(readAdditions.length, readRoom), readSkipped, themeApplied, fontApplied, readFailed };
@@ -539,6 +567,10 @@ export function useThemePreference(): ThemePreference {
 
 export function useFontPreference(): FontPreference {
   return useSyncExternalStore(subscribeFont, getFontPreference, () => null);
+}
+
+export function useFontSizePreference(): FontSizePreference {
+  return useSyncExternalStore(subscribeFontSize, getFontSizePreference, () => null);
 }
 
 export function useChangelogSeen(): string | null {

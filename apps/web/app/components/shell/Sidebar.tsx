@@ -7,8 +7,7 @@ import { RingMark, Wordmark } from "@onebizradar/site/brand/Logo.tsx";
 import { getReadIds, setChangelogSeen, useChangelogSeen } from "../../lib/local-state";
 import { activeSidebarItem, moreNav, rail, railIsActive, sidebar, type NavItem } from "./nav";
 import { useScreen } from "./screens";
-import { FontSelect } from "./FontSelect";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { AppearanceSettings } from "./AppearanceSettings";
 import { Filings } from "./Filings";
 import { IconChevronDown, IconGithub, IconMore } from "../icons";
 import { Link } from "../../lib/link";
@@ -103,13 +102,7 @@ function MoreNav({ github, dot }: { github: string | null; dot: boolean }) {
             {items.map((item) => (
               <MoreLink key={item.to} item={item} dot={dot} active={lit?.to === item.to} />
             ))}
-            <div className="mt-0.5 flex flex-col gap-0.5 px-2.5 pb-0.5">
-              <ThemeSwitch compact className="w-full" />
-              <div className="flex min-h-9 items-center justify-between gap-2">
-                <span className="shrink-0 whitespace-nowrap text-ui-label text-ink-3">{t("字体", "Font")}</span>
-                <span className="min-w-0 flex-1"><FontSelect /></span>
-              </div>
-            </div>
+            <AppearanceSettings />
           </div>
         </div>
       </div>

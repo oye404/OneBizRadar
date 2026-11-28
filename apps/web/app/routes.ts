@@ -39,10 +39,9 @@ const PAGES: RouteConfigEntry[] = [
 export default [
   ...PAGES,
   ...inEnglish(PAGES),
-  // The modules' admin pages (ModulePage.admin), for the admins a site module names, in their own back-office shell.
-  ...(adminPages.length ? [layout("routes/admin/module-layout.tsx", { id: "module-admin-layout" }, adminPages)] : []),
   route("admin/login", "routes/admin-login.tsx"),
   // A site without admin pages (null ADMIN settings) answers 404 here (the layout); signing in serves every site.
+  // The modules' admin pages (ModulePage.admin) live in this same shell, so the sidebar never changes on click.
   layout("routes/admin/layout.tsx", { id: "admin-layout" }, [
     route("admin", "routes/admin/index.tsx"),
     route("admin/content", "routes/admin/content.tsx"),
@@ -57,5 +56,6 @@ export default [
     route("admin/selectbench/:runId", "routes/admin/selectbench-run.tsx"),
     route("admin/settings", "routes/admin/settings.tsx"),
     route("admin/audit", "routes/admin/audit.tsx"),
+    ...adminPages,
   ]),
 ] satisfies RouteConfig;

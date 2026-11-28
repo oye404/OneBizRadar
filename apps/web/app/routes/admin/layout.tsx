@@ -34,7 +34,7 @@ export const meta: Route.MetaFunction = () => [{ title: `${SITE.name} 后台` },
 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Accel-Buffering": "no" });
 
-// 模块的后台页也列进引擎侧栏：否则只能手输网址才找得到它们（模块壳自己的侧栏只在这些页内部显示）。
+// 模块的后台页与引擎自己的页面同壳，列进「模块」分组；侧栏在任何后台页之间点击都不变。
 const moduleNav = (): AdminNavEntry[] =>
   MODULES.flatMap((m) => (m.pages ?? []).flatMap((p) => ("layout" in p || !p.admin || p.path.includes(":") ? [] : [{ to: `/admin/${p.path}`, label: p.nav ?? p.path }])));
 

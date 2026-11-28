@@ -16,8 +16,8 @@ export interface ModulePage {
    */
   gray?: true;
   /**
-   * Admin-only page at /admin/<path>, in the back office's own shell (its own sidebar, not the site's); its loader uses
-   * adminPageGet and GRAY_HEADERS. Never inside a module's layout.
+   * Admin-only page at /admin/<path>, in the back office's shell beside the engine's pages (its loader uses
+   * adminPageGet and GRAY_HEADERS). Never inside a module's layout.
    */
   admin?: true;
   /** An admin page's name in the back office's sidebar. */

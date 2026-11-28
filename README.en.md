@@ -19,8 +19,7 @@
   <a href="#run-it">Run it</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#what-this-site-adds">What this site adds</a> ·
-  <a href="#documentation">Documentation</a> ·
-  <a href="#the-framework-upstream">The framework upstream</a>
+  <a href="#documentation">Documentation</a>
 </p>
 
 <br>
@@ -31,7 +30,7 @@ OneBiz Radar is a discovery and validation platform for solo founders and one-pe
 
 The site is organised into four top-level categories: **opportunities, AI in practice, product cases, and growth & monetisation**. A daily briefing ships every morning, a weekly on Mondays, a monthly on the 1st.
 
-This repository is the complete implementation: the website, the admin, the opportunities module (`modules/opportunities/`), the selection pipeline, the clustering and heat algorithms, and the full text of every prompt and every selection threshold. The engine is built on the open-source framework [OneBizRadar](https://github.com/oye404/OneBizRadar); the site's industry configuration (`site/`, `industry/`) has been replaced with OneBiz Radar's own.
+This repository is the complete implementation: the website, the admin, the opportunities module (`modules/opportunities/`), the selection pipeline, the clustering and heat algorithms, and the full text of every prompt and every selection threshold.
 
 ## How it works
 
@@ -106,10 +105,6 @@ When done, run npm run typecheck, npm test and node scripts/smoke.ts, and tell m
 
 The stack: Node.js 24 · TypeScript · React Router (server-side rendering) · Fastify · PostgreSQL · pg-boss · Tailwind CSS · Docker Compose.
 
-## The framework upstream
-
-The engine comes from the open-source framework [OneBizRadar](https://github.com/oye404/OneBizRadar) by [Khazix](https://github.com/KKKKhazix). Framework updates, bug reports and community discussion live in the upstream repository; this site's industry configuration and opportunities module are not part of it. Thank you for open-sourcing the engine.
-
 ## License
 
-The code is under the [MIT license](LICENSE). The OneBizRadar name and logo are not covered by it; this site mentions them only to credit the engine. The fonts have their own licenses, see [NOTICE](NOTICE).
+The code is under the [MIT license](LICENSE). The fonts have their own licenses, see [NOTICE](NOTICE).

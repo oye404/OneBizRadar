@@ -31,7 +31,7 @@ OneBiz Radar 是一个面向独立创业者和一人公司的创业机会发现�
 
 网站内容按四个一级分类组织：**创业机会、AI 实战、产品案例、增长变现**。每天早上出日报，每周一出周报，每月 1 日出月报。
 
-这个仓库是它的完整实现：网站、后台、机会模块（`modules/opportunities/`）、精选流程、聚簇和热度算法、全部提示词的原文和入选门槛，都在这里。引擎基于开源框架 [OneBizRadar](https://github.com/oye404/OneBizRadar) 构建，站点的行业配置（`site/`、`industry/`）已替换为 OneBiz Radar 自己的内容。
+这个仓库是它的完整实现：网站、后台、机会模块（`modules/opportunities/`）、精选流程、聚簇和热度算法、全部提示词的原文和入选门槛，都在这里。
 
 ## 它是怎么工作的
 
@@ -106,10 +106,6 @@ docker compose up -d --build
 
 技术栈：Node.js 24 · TypeScript · React Router（服务端渲染）· Fastify · PostgreSQL · pg-boss · Tailwind CSS · Docker Compose。
 
-## 框架与上游
-
-引擎来自开源框架 [OneBizRadar](https://github.com/oye404/OneBizRadar)（作者 [数字生命卡兹克](https://github.com/KKKKhazix)），框架本身的更新、问题反馈和社区交流都在上游仓库进行；本站自己的行业配置和机会模块不在上游范围内。感谢原作者把这套引擎开源出来。
-
 ## 许可
 
-代码使用 [MIT 许可证](LICENSE)。OneBizRadar 的名字和 Logo 不在许可范围内，本站对它的引用仅限于标注引擎来源。字体有自己的许可，见 [NOTICE](NOTICE)。
+代码使用 [MIT 许可证](LICENSE)。字体有自己的许可，见 [NOTICE](NOTICE)。

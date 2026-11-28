@@ -84,7 +84,7 @@
 | 3 | 术语翻译规则整个文件是 AI 领域的 | `industry/prompts/rules-domain.md` | 写作质量 |
 | 4 | 摘要提示词仍是"AI 行业资深编辑"，要求保留模型名/benchmark 分数 | `summarize-article*.md`、`summarize-long-post*.md`、`summarize-short-post*.md` 共 6 个 | 全部条目的中文标题摘要口径 |
 | 5 | `classes`（ecosystem:70 / leaderboard:76）为 AI 行业定义 | `industry/selection.ts` | 信源类别门槛下限错位 |
-| 6 | footer"由 OneBizRadar 开源框架驱动" + poweredBy=OneBizRadar；changelog 上线公告提 OneBizRadar；`docs/customize.md` 与三份 README 仍是 AI 行业叙事 | `site/site.ts`、`site/changelog.json`、`docs/`、`README*.md` | 品牌合规（README 明确"不要用 OneBizRadar 的名字和 Logo"） |
+| 6 | footer"由上游开源框架驱动" + poweredBy=上游框架；changelog 上线公告提上游框架；`docs/customize.md` 与三份 README 仍是 AI 行业叙事 | `site/site.ts`、`site/changelog.json`、`docs/`、`README*.md` | 品牌合规（README 明确"不要用引擎上游开源项目的名字和 Logo"） |
 | 7 | ~~taxonomy 存在第五个一级分类 `opinion（观点）`~~ **已裁决移除（2026-11-27，已执行）**：删除 `industry/taxonomy.ts` 与 `industry/english.ts` 中的 opinion 项，growth 类 guide 中"归观点"的悬空指引改为"不归这一类"；`contracts` 词表、`{{categoryCount}}`、RSS 分类、筛选栏均为动态派生自动收缩；引擎 `edition.ts` 的 COMMENTARY 集合变空（通用机制保留）。验证：typecheck ✓、web build ✓、standalone 307/312（2 个失败为先前遗留：git 缺失致 `outbound-protocol` 挂、`text.standalone` 断言旧 AI 词表，见 #1） | `industry/taxonomy.ts`、`industry/english.ts` | SPEC 3.2 四大分类 ✓ |
 | 8 | 取消收藏（saved=false）整行 DELETE，**连验证记录一起删** | `modules/opportunities/backend/store.ts:296` | 用户数据丢失风险 |
 | 9 | `need_signals.opportunity_id` 列从未被写入（关联全走 opportunity_signals） | 迁移 0195 | 冗余列，建议 0203 迁移 DROP |

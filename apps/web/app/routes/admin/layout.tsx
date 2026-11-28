@@ -4,6 +4,7 @@ import { MODULES } from "@onebizradar/site/modules";
 import { Await, data, Outlet, useLocation, useNavigation, type ShouldRevalidateFunction } from "react-router";
 import type { Route } from "./+types/layout";
 import { RingMark } from "@onebizradar/site/brand/Logo.tsx";
+import { ThemeSwitch } from "../../components/shell/ThemeSwitch";
 import { NavigationProgress } from "../../components/shell/Chrome";
 import type { AdminMe, AdminNavCounts } from "@onebizradar/contracts/admin";
 import { Toaster } from "../../features/admin/toast";
@@ -114,6 +115,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
           ))}
         </nav>
         <div className="mt-3 border-t border-line px-2 pt-3 text-ui-caption-lg text-ink-3">
+          <ThemeSwitch className="mb-2.5 w-[138px]" />
           <div className="flex items-center justify-between gap-2">
             <span className="truncate">{me.name}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">开发</span>}
@@ -129,6 +131,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
             <RingMark className="size-5 text-accent" />
             <span className="text-ui-body-sm font-semibold text-ink">{`${SITE.name} 后台`}</span>
             {me.dev && <span className="rounded-mark bg-amber/15 px-1.5 text-ui-caption-sm font-medium text-amber">开发</span>}
+            <ThemeSwitch className="ml-auto w-[124px]" />
           </div>
           <nav className="scrollbar-none flex gap-1 overflow-x-auto px-3 py-2">
             {flat.map((i) => {

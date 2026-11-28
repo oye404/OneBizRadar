@@ -103,9 +103,12 @@ function MoreNav({ github, dot }: { github: string | null; dot: boolean }) {
             {items.map((item) => (
               <MoreLink key={item.to} item={item} dot={dot} active={lit?.to === item.to} />
             ))}
-            <div className="mt-0.5 flex min-h-9 items-center justify-between gap-2 px-2.5">
-              <FontSelect />
-              <ThemeSwitch compact className="w-[118px]" />
+            <div className="mt-0.5 flex flex-col gap-0.5 px-2.5 pb-0.5">
+              <ThemeSwitch compact className="w-full" />
+              <div className="flex min-h-9 items-center justify-between gap-2">
+                <span className="shrink-0 whitespace-nowrap text-ui-label text-ink-3">{t("字体", "Font")}</span>
+                <span className="min-w-0 flex-1"><FontSelect /></span>
+              </div>
             </div>
           </div>
         </div>

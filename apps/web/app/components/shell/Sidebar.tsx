@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { IntentLink } from "../ui/IntentLink";
 import { useContainedScroll } from "../ui/Page";
 import { SITE } from "@onebizradar/site";
 import { RingMark, Wordmark } from "@onebizradar/site/brand/Logo.tsx";
 import { getReadIds, setChangelogSeen, useChangelogSeen } from "../../lib/local-state";
-import { activeSidebarItem, rail, railIsActive, sidebar, type NavItem } from "./nav";
+import { activeSidebarItem, moreNav, rail, railIsActive, sidebar, type NavItem } from "./nav";
 import { useScreen } from "./screens";
-import { MoreMenu } from "./MoreMenu";
+import { FontSelect } from "./FontSelect";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { Filings } from "./Filings";
-import { IconGithub } from "../icons";
+import { IconChevronDown, IconGithub, IconMore } from "../icons";
 import { Link } from "../../lib/link";
 import { pagePath, useLocale, useT } from "../../lib/i18n";
 
@@ -28,6 +29,89 @@ export function useChangelogDot(latestVersion: string | null): boolean {
   }, [mounted, latestVersion, seen]);
   if (!mounted || !latestVersion) return false;
   return seen ? seen < latestVersion : getReadIds().length > 0;
+}
+
+/** A page under the foot 更多 menu: one step weaker than the main nav (smaller text and icon, indented). */
+function MoreLink({ item, dot, active }: { item: NavItem; dot: boolean; active: boolean }) {
+  const t = useT();
+  const Icon = item.icon;
+  return (
+    <IntentLink
+      to={item.to}
+      aria-current={active ? "page" : undefined}
+      className={`flex h-9 items-center gap-2 rounded-control pl-[34px] pr-2.5 text-ui-label transition-colors touch:h-11 ${
+        active ? "bg-accent-soft font-medium text-accent" : "text-ink-3 hover:bg-bg-muted hover:text-ink"
+      }`}
+    >
+      <span className={`flex w-[18px] shrink-0 justify-center ${active ? "text-accent" : ""}`}>
+        <Icon size={15} />
+      </span>
+      <span className="min-w-0 truncate">{t(item.label)}</span>
+      {dot && item.changelog && <span className="ml-auto size-1.5 shrink-0 rounded-full bg-hot" aria-label={t("有新的更新", "New updates")} />}
+    </IntentLink>
+  );
+}
+
+/**
+ * 更多 at the foot of the desktop sidebar: a trigger that unfolds the four auxiliary pages (Agent 接入、关于、
+ * 更新日志、反馈) in place, with the appearance and font controls under them — the phone keeps those under 我的.
+ * It starts unfolded on one of the four pages (so the lit entry is visible) and folds at will; the unfold runs
+ * on the grid-rows trick, so it needs no measuring and no portal.
+ */
+function MoreNav({ github, dot }: { github: string | null; dot: boolean }) {
+  const { pathname } = useLocation();
+  const locale = useLocale();
+  const t = useT();
+  const items = moreNav(locale);
+  const lit = activeSidebarItem(items, pathname);
+  const onPages = lit !== null;
+  const [open, setOpen] = useState(onPages);
+  useEffect(() => {
+    if (onPages) setOpen(true);
+  }, [onPages]);
+  return (
+    <div>
+      <div className="flex items-center gap-2">
+        {github && (
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("GitHub 开源", "Open source on GitHub")}
+            title={t("GitHub 开源", "Open source on GitHub")}
+            className="flex size-[34px] shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-colors hover:bg-bg-sunk hover:text-ink touch:size-11"
+          >
+            <IconGithub size={15} />
+          </a>
+        )}
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className={`flex h-[34px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full text-ui-caption-lg font-medium transition-colors touch:h-11 ${
+            open ? "bg-bg-muted text-ink" : "bg-accent-soft text-accent hover:bg-bg-muted hover:text-ink"
+          }`}
+        >
+          <IconMore size={15} />
+          {t("更多", "More")}
+          <IconChevronDown size={13} className={`transition-transform duration-(--dur-move) ${open ? "-rotate-180" : ""}`} />
+        </button>
+      </div>
+      <div className={`grid transition-[grid-template-rows] duration-(--dur-move) ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="mt-1 flex flex-col gap-0.5 pb-1">
+            {items.map((item) => (
+              <MoreLink key={item.to} item={item} dot={dot} active={lit?.to === item.to} />
+            ))}
+            <div className="mt-0.5 flex min-h-9 items-center justify-between gap-2 px-2.5">
+              <FontSelect />
+              <ThemeSwitch compact className="w-[118px]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function SideLink({ item, dot, active }: { item: NavItem; dot: boolean; active: boolean }) {
@@ -99,10 +183,9 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
   const t = useT();
   const [columnRef, columnOverscroll] = useContainedScroll<HTMLElement>();
   const [navRef, navOverscroll] = useContainedScroll<HTMLElement>();
-  const footRef = useRef<HTMLDivElement>(null);
   // The links scroll between the wordmark and the footer; in a short window the footer would leave them
   // only a few rows, so the whole column scrolls instead. Sticky makes the column its own layer: z-30 puts it
-  // over the page's sticky day bars (z-20), so the 更多 panel it opens covers the timeline, not the other way round.
+  // over the page's sticky day bars (z-20).
   return (
     <>
       <Rail dot={dot} />
@@ -131,22 +214,8 @@ export function Sidebar({ changelogVersion }: { changelogVersion: string | null 
           })}
         </nav>
         <div className="mt-2 space-y-2.5 px-1 pt-1">
-          {/* GitHub keeps its mark on the left; the account and the settings sit under 更多 beside it. */}
-          <div ref={footRef} className="mx-1 flex items-center gap-2">
-            {SITE.github && (
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("GitHub 开源", "Open source on GitHub")}
-                title={t("GitHub 开源", "Open source on GitHub")}
-                className="flex size-[34px] shrink-0 items-center justify-center rounded-full border border-line text-ink-3 transition-colors hover:bg-bg-sunk hover:text-ink touch:size-11"
-              >
-                <IconGithub size={15} />
-              </a>
-            )}
-            <MoreMenu anchor={() => footRef.current} />
-          </div>
+          {/* GitHub keeps its mark beside 更多 when the site names one; appearance and font live in the menu. */}
+          <MoreNav github={SITE.github} dot={dot} />
           {/* Centred under the buttons; the full width keeps the longer public-security number on one line. */}
           <div className="-mx-1 flex flex-col items-center gap-1.5">
             {SITE.poweredBy && (

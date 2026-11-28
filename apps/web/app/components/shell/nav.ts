@@ -20,7 +20,8 @@ export interface NavItem {
   changelog?: boolean;
 }
 
-/** A sidebar section; one without a title sits apart by a line (the last one: "更多" there would name the 更多 menu below it). */
+/** A sidebar section; one without a title sits apart by a line. The "more" section is not a section: its
+    four auxiliary entries live in the desktop sidebar's foot menu (moreNav), not on the rail. */
 interface Section { key: string; title?: Text; items: NavItem[] }
 
 const SECTIONS: Section[] = [
@@ -58,6 +59,14 @@ const chinese = (text: Text) => (typeof text === "string" ? text : text.zh);
 /** Whether the navigation of a page in this language leads to `to`: an English page only to English editions. */
 const inLanguage = (to: string, locale: Locale) => locale === "zh" || hasEnglish(to);
 
+const visible = (items: readonly NavItem[], locale: Locale) => items.filter((i) => inNav(i.to) && inLanguage(i.to, locale));
+
+/** The four auxiliary entries under the desktop sidebar's foot 更多 menu; the phone keeps them under 我的. */
+export function moreNav(locale: Locale): NavItem[] {
+  const more = SECTIONS.find((s) => s.key === "more")!;
+  return visible(more.items, locale);
+}
+
 const UP = {
   "/hot": { name: L("热点榜", "Trending"), back: L("热点", "Trending"), tab: "hot" },
   "/topics": { name: L("主题", "Topics"), back: L("全部主题", "All topics"), tab: "me" },
@@ -78,13 +87,11 @@ export function navUp(entry: keyof typeof UP): { to: string; name: Phrase; back:
  * that is already there adds to it. A section takes its title from the first module with an entry in it here.
  */
 export function sidebar(locale: Locale): Section[] {
-  const shown = (items: readonly NavItem[]) => items.filter((i) => inNav(i.to) && inLanguage(i.to, locale));
-  const [content, ...rest] = SECTIONS;
-  const more = rest.pop()!;
-  const sections = [content!, ...rest].map((s) => ({ ...s, items: shown(s.items) }));
+  const [content] = SECTIONS;
+  const sections: Section[] = [{ ...content!, items: visible(content!.items, locale) }];
   for (const m of webModules()) {
     if (!m.sidebar) continue;
-    const items = shown(m.sidebar.items);
+    const items = visible(m.sidebar.items, locale);
     if (!items.length) continue;
     const title = chinese(m.sidebar.section);
     const sectionKey = m.sidebar.sectionKey ?? title;
@@ -92,7 +99,7 @@ export function sidebar(locale: Locale): Section[] {
     if (section) section.items.push(...items);
     else sections.push({ key: sectionKey, title: m.sidebar.section, items });
   }
-  return [...sections, { ...more, items: shown(more.items) }];
+  return sections;
 }
 
 /** A sidebar entry is lit on its pages and the ones it covers (日报 also covers weekly and monthly reports). */

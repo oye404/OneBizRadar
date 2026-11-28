@@ -226,6 +226,31 @@
   }
 }
 
+/* The reader pages' paper: two soft mint washes, top right and bottom left, behind everything
+   (negative z paints above the page background, below the content). The reader shell only — the back
+   office has none — and the light theme only; the dark theme keeps its plain deep background. */
+.site-wash::before,
+.site-wash::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+.site-wash::before {
+  inset: 0 0 auto 0;
+  height: min(46vh, 420px);
+  background: radial-gradient(115% 130% at 82% 0%, rgba(36, 116, 91, 0.13), rgba(230, 240, 233, 0.5) 45%, transparent 70%);
+}
+.site-wash::after {
+  inset: auto 0 0 0;
+  height: min(40vh, 340px);
+  background: radial-gradient(115% 130% at 0% 100%, rgba(36, 116, 91, 0.1), rgba(230, 240, 233, 0.45) 48%, transparent 72%);
+}
+[data-theme="dark"] .site-wash::before,
+[data-theme="dark"] .site-wash::after {
+  content: none;
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #13191c;

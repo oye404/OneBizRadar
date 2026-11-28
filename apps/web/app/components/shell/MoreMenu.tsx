@@ -72,8 +72,8 @@ export function MoreMenu({ anchor }: { anchor: () => HTMLElement | null }) {
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={toggle}
-        className={`flex h-[34px] min-w-0 flex-1 items-center justify-center rounded-full border border-line text-ui-caption-lg transition-colors touch:h-11 ${
-          open ? "bg-bg-sunk text-ink" : "text-ink-3 hover:bg-bg-sunk hover:text-ink"
+        className={`flex h-[34px] min-w-0 flex-1 items-center justify-center rounded-full text-ui-caption-lg font-medium transition-colors touch:h-11 ${
+          open ? "bg-bg-muted text-ink" : "bg-accent-soft text-accent hover:bg-bg-muted hover:text-ink"
         }`}
       >
         {t("更多", "More")}

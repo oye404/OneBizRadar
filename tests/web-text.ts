@@ -13,9 +13,13 @@ export const CHINESE_ONLY: Array<{ pattern: RegExp; why: string }> = [
   { pattern: /^modules\/codex-reset\/web\/agent\.tsx$/, why: "the module’s machine-readable answers are in Chinese" },
   { pattern: /^modules\/legacy\/web/, why: "the old domain's notices, migration and archived terms are for readers of the Chinese site; English pages leave them out" },
   { pattern: /^modules\/ops\/web\/expiry/, why: "an admin page" },
-  // OneBiz Radar has no English edition (site/site.ts ENGLISH = null), so the opportunity pages and their back office are written in
-  // Chinese only. The day an edition is added this entry no longer applies, and the check asks for their English (2026-11-27).
-  ...(ENGLISH ? [] : [{ pattern: /^modules\/opportunities\/web/, why: "the site has no English edition, so its pages are written in Chinese only" }]),
+  // OneBiz Radar has no English edition (site/site.ts ENGLISH = null), so this site's own module pages and their back
+  // office are written in Chinese only. The day an edition is added this entry no longer applies, and the check asks
+  // for their English (2026-11-27; visits added 2026-11-28).
+  ...(ENGLISH ? [] : [
+    { pattern: /^modules\/opportunities\/web/, why: "the site has no English edition, so its pages are written in Chinese only" },
+    { pattern: /^modules\/visits\/web/, why: "the site has no English edition, so its pages are written in Chinese only" },
+  ]),
 ];
 
 // Babel's AST, as far as this check reads it.

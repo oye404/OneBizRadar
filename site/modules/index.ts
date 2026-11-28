@@ -3,5 +3,6 @@
 // pages' parts. Each list keeps the order its entries appear in on the site.
 import type { ModuleDeclaration } from "@onebizradar/contracts/modules";
 import opportunities from "@onebizradar/opportunities";
+import visits from "@onebizradar/visits";
 
-export const MODULES: readonly ModuleDeclaration[] = [opportunities];
+export const MODULES: readonly ModuleDeclaration[] = [opportunities, visits];

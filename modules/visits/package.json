@@ -1,0 +1,14 @@
+{
+  "name": "@onebizradar/visits",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./module.ts",
+    "./server": "./server.ts",
+    "./web": "./web.tsx"
+  },
+  "dependencies": {
+    "@onebizradar/backend": "*",
+    "@onebizradar/contracts": "*"
+  }
+}

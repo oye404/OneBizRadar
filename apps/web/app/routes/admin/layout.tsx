@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { ADMIN, SITE } from "@onebizradar/site";
+import { MODULES } from "@onebizradar/site/modules";
 import { Await, data, Outlet, useLocation, useNavigation, type ShouldRevalidateFunction } from "react-router";
 import type { Route } from "./+types/layout";
 import { RingMark } from "@onebizradar/site/brand/Logo.tsx";
@@ -33,6 +34,10 @@ export const meta: Route.MetaFunction = () => [{ title: `${SITE.name} 后台` },
 
 export const headers: Route.HeadersFunction = () => ({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "X-Accel-Buffering": "no" });
 
+// 模块的后台页也列进引擎侧栏：否则只能手输网址才找得到它们（模块壳自己的侧栏只在这些页内部显示）。
+const moduleNav = (): AdminNavEntry[] =>
+  MODULES.flatMap((m) => (m.pages ?? []).flatMap((p) => ("layout" in p || !p.admin || p.path.includes(":") ? [] : [{ to: `/admin/${p.path}`, label: p.nav ?? p.path }])));
+
 const nav = (): Array<{ group: string; items: AdminNavEntry[] }> => [
   {
     group: "内容",
@@ -52,6 +57,7 @@ const nav = (): Array<{ group: string; items: AdminNavEntry[] }> => [
       { to: "/admin/audit", label: "审计记录" },
     ],
   },
+  ...(moduleNav().length ? [{ group: "模块", items: moduleNav() }] : []),
 ];
 
 type Counts = Pick<Route.ComponentProps["loaderData"], "counts" | "countsKey">;

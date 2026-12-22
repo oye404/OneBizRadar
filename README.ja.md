@@ -7,7 +7,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-176b75?style=flat-square" alt="MIT License">
   <img src="https://img.shields.io/badge/Node.js-24-176b75?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24">
+  <img src="https://img.shields.io/badge/TypeScript-ESM-176b75?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/PostgreSQL-17-176b75?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 17">
+  <img src="https://img.shields.io/badge/React_Router-SSR-176b75?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router SSR">
   <img src="https://img.shields.io/badge/Docker-Compose-176b75?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose">
 </p>
 
@@ -16,76 +18,254 @@
 </p>
 
 <p align="center">
-  <a href="#起動する">起動する</a> ·
-  <a href="#仕組み">仕組み</a> ·
-  <a href="#このサイトが追加したもの">このサイトが追加したもの</a> ·
-  <a href="#ドキュメント">ドキュメント</a> ·
-  <a href="#フレームワークと上流">フレームワークと上流</a>
+  <a href="#スクリーンショット">スクリーンショット</a> ·
+  <a href="#アーキテクチャ">アーキテクチャ</a> ·
+  <a href="#コアフロー">コアフロー</a> ·
+  <a href="#主な機能">主な機能</a> ·
+  <a href="#ディレクトリ構成">ディレクトリ構成</a> ·
+  <a href="#クイックスタート">クイックスタート</a> ·
+  <a href="#ドキュメント">ドキュメント</a>
 </p>
 
 <br>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/home-light.png">
+    <img alt="OneBiz Radar ホーム画面" src="docs/assets/home-light.png" width="100%">
+  </picture>
+</p>
+
 ## これは何か
 
-OneBiz Radar は、個人起業家・一人会社のためのビジネスチャンス発見・検証プラットフォームです。毎日、一連の情報源（ユーザーの本音の議論、製品の不満、インディーハッカーの事例、AI 機能の変化）から素材を集めます。言語モデルがすべての項目をふるいにかけ、見込みのあるものを独立に 2 回採点して本当に読む価値のあるものを選び、中国語の見出しと要約を書きます。異なる情報源による同じ出来事の報道は一つのイベントにまとめられ、需要シグナルからは**ビジネスチャンス**が抽出されます。需要の証拠、商業的実現可能性、一人起業の実現可能性の 3 つの次元に、証拠レベル、未知の情報、検証の提案が付きます。読者はチャンスを保存し、自分の研究の進捗を記録し、検証結果を残すことができます。
+**OneBiz Radar** は、個人起業家・一人会社のための**ビジネスチャンス発見・検証プラットフォーム**であり、業界インテリジェンス＆機会抽出エンジンの完全なオープンソース実装です。
 
-サイトの内容は 4 つの大分類で構成されています：**起業チャンス、AI 実践、製品事例、成長と収益化**。毎朝日報、毎週月曜に週報、毎月 1 日に月報を発行します。
+毎日、世界の情報源からユーザーの本音の議論、製品の不満、インディーハッカーの事例、AI 機能の変化を収集し、**重複排除 → プリスクリーニング → 独立 2 回採点 → 構造化抽出 → 執筆 → イベントクラスタリング＆注目度計算**を経て、4 つの大分類（**起業チャンス、AI 実践、製品事例、成長と収益化**）と日報・週報・月報を生成します。さらに精選データから**需要シグナル・一人起業チャンス・製品事例**を抽出し、証拠レベル（E1〜E4）と検証計画を提示します。
 
-このリポジトリはその完全な実装です：ウェブサイト、管理画面、チャンスモジュール（`modules/opportunities/`）、精選パイプライン、クラスタリングと注目度のアルゴリズム、そしてすべてのプロンプトの全文とすべての精選しきい値。
+---
 
-## 仕組み
+## スクリーンショット
 
-素材は情報源から届き、まず重複判定、次にプリスクリーニング。有望なものは独立に 2 回採点され、中国語の見出しと要約が書かれ、同じ出来事の他の報道とまとめられ、注目度に算入されます。本文のない、またはリンクだけの X 投稿は、元のリンクと画像を保持し、執筆・翻訳モデルを呼びません。スコアがしきい値を超え、かつすでに精選されたニュースの重複でないものだけが精選に入ります。日報はルールで編集され、週報・月報は日報から編さんされます。各ステップのプロンプトは [`industry/prompts/`](industry/prompts/) にあり、基準をコードを変えずに変更できます。詳細は [精選とキャリブレーション](docs/selection.md)（中国語）へ。
+### 1. 毎日精選と外観システム（ライト / ダーク）
 
-### クラスタリングと注目度
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/home-light.png" alt="毎日精選 - ライトモード" width="100%">
+      <p align="center"><sub>毎日精選（ライトテーマ）</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/home-dark.png" alt="毎日精選 - ダークモード" width="100%">
+      <p align="center"><sub>毎日精選（ダークテーマ）</sub></p>
+    </td>
+  </tr>
+</table>
 
-同じ出来事でも、公式が 1 本出し、メディアが 10 本転載し、X で 1 日議論されていたら、読者は 1 回だけ見ればよい。フレームワークはそれらを一つの**イベント**にまとめます：直近 2 週間の中から、見出しと要約の埋め込みベクトル（埋め込みサービスがない場合は文字の一致度）で候補を探し、モデルが「同じ出来事・その後の進展・別の出来事」を判断し、迷うものは統合、書き込む前に別のモデルが再確認します（再確認は別のモデルにできます：`GROUP_REVIEW_MODEL`）。
+### 2. 起業チャンスライブラリと 3 次元分析詳細
 
-**注目度**は記事ではなくイベントで計算します：48 時間以内なら独立した情報源は 1 回しか数えず、24 時間で半減。再取得でも増えず、一つのメディアが 10 本書いても 1 回しか数えません。上位に来るのは、本当に多くの人が話していることです。
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/opportunities-light.png" alt="チャンスライブラリ" width="100%">
+      <p align="center"><sub>チャンスライブラリ（証拠レベル・分類フィルタ）</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/opportunity-detail.png" alt="チャンス詳細ページ" width="100%">
+      <p align="center"><sub>チャンス詳細（需要証拠・商業実現性・一人起業実現性の 3 次元分析）</sub></p>
+    </td>
+  </tr>
+</table>
 
-### チャンスはどう抽出されるか
+### 3. 製品事例と Agent 連携（MCP / RSS / REST API）
 
-毎日 1 回（管理画面から手動でも実行できます）、モデルが直近の精選素材から 3 つのものを抽出し、チャンスモジュール独自のテーブルに書き込みます：
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/cases-light.png" alt="製品事例ライブラリ" width="100%">
+      <p align="center"><sub>製品事例：成功・失敗・転換を事実と推論に分けて整理</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/agent-light.png" alt="Agent 連携ページ" width="100%">
+      <p align="center"><sub>Agent 連携（MCP / RSS / REST API）とサイドバー外観設定</sub></p>
+    </td>
+  </tr>
+</table>
 
-1. **需要シグナル**：誰がどんな問題に直面しているか、その強さ、原文の証拠。
-2. **起業チャンス**：ターゲットユーザー、シーン、ペイン、需要の証拠、競合とその不足、ビジネスモデルの仮説、一人での入り方、獲客チャネル、そして**未知の情報と検証すべき問い**。証拠は 4 段階（E1 実際の支払い・経営データ → E4 主にトレンドからの推測）。システムのステータスは証拠レビューによってのみ進み、AI がチャンスを「検証済み」にすることはありません。
-3. **製品事例**：他の人がすでに作った製品とビジネス。成功・失敗・転換を、事実・推論・未知を分けて書きます。
+### 4. 管理画面（チャンス管理と匿名アクセス統計）
 
-1 日のチャンスは 3〜5 件を目標とし、質が足りなければ少なく出します。数合わせはしません。
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/admin-opportunities.png" alt="管理画面 - チャンス管理" width="100%">
+      <p align="center"><sub>チャンス管理・証拠レビュー・手動抽出</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/admin-visits.png" alt="管理画面 - アクセス統計" width="100%">
+      <p align="center"><sub>Cookie レス匿名アクセス統計（日別 PV / UV）</sub></p>
+    </td>
+  </tr>
+</table>
 
-## このサイトが追加したもの
+---
+
+## アーキテクチャ
+
+**3 プロセス分離 + 単一公開読み取り層（`publication/`）+ プラグインモジュール設計**を採用しています。フロントエンドは DB に直接アクセスせず、閲覧時に LLM を呼び出すこともありません。課金 API 呼び出しはすべてレシート記録と予算サーキットブレーカーを通過します。
+
+```mermaid
+flowchart TB
+  subgraph Sources["外部情報源（6 種類）"]
+    S1["RSS / Atom"]
+    S2["ウェブリスト (web_list)"]
+    S3["JSON API (json_list)"]
+    S4["X アカウント (x_search)"]
+    S5["WeChat 公式アカウント"]
+    S6["外部プッシュ (/api/ingest)"]
+  end
+
+  subgraph Customization["サイト・業界・モジュール層"]
+    SITE["site/<br/>サイト設定・ブランド・モデル定義・モジュール一覧"]
+    IND["industry/<br/>分類・トピック・初期情報源・プロンプト・しきい値"]
+    MOD["modules/<br/>opportunities · visits"]
+  end
+
+  subgraph Runtime["3 プロセスランタイム"]
+    direction LR
+    WORKER["apps/worker<br/>pg-boss キュー & 定時実行<br/>収集・採点・集約・編さん・抽出"]
+    API["apps/api (Fastify)<br/>単一公開読み取り層 publication/<br/>Site API · v1 · RSS · MCP · Admin API"]
+    WEB["apps/web (React Router SSR)<br/>HTTP 経由のみ<br/>DB 非接続・モデル非呼び出し"]
+  end
+
+  subgraph Infra["ストレージ＆コスト制御"]
+    PG[("PostgreSQL 17<br/>本体テーブル・モジュール・pg-boss")]
+    COST["課金レシート (receipts.ts)<br/>予算ブレーカー・安全弁"]
+    LLM["OpenAI 互換モデル / 埋め込み / Jina"]
+  end
+
+  subgraph Outlets["公開・Agent 出口"]
+    O1["Web サイト & 管理画面 (/admin)"]
+    O2["RSS 配信（精選・全部・分類・日報）"]
+    O3["REST API v1 & OpenAPI 3.1"]
+    O4["MCP サーバー (/api/mcp) & llms.txt"]
+    O5["Feishu / DingTalk 通知 & IndexNow"]
+  end
+
+  Sources --> WORKER
+  Customization -.設定・フック注入.-> WORKER
+  Customization -.設定・フック注入.-> API
+  Customization -.ルート・ナビ注入.-> WEB
+
+  WORKER --> COST --> LLM
+  WORKER <--> PG
+  API <--> PG
+  WEB <-->|HTTP| API
+
+  API --> O2
+  API --> O3
+  API --> O4
+  WORKER --> O5
+  WEB --> O1
+```
+
+---
+
+## コアフロー
+
+### フロー 1：収集 → 精選 → クラスタリング → 日報・週報・月報
+
+```mermaid
+flowchart LR
+  A["1. 情報源収集<br/>頻度を自動調整"] --> B["2. 重複判定＆本文洗浄<br/>過去記事はアーカイブ"]
+  B --> C["3. プリスクリーニング<br/>無関係ノイズを除外"]
+  C -->|BLOCK| DROP["非公開"]
+  C -->|PASS / UNKNOWN| D["4. 独立 2 回採点<br/>同一基準でダブル採点"]
+  C -->|並列| E["5. 構造化抽出<br/>分類・タグ・企業・事実"]
+  D --> F{"平均点 ≥ 段階しきい値?<br/>T1:60 / T1.5:65 / T2:76"}
+  E --> G["6. 執筆＆事実検証<br/>企業名誤記を防止"]
+  F -->|候補| G
+  F -->|未満| POOL["全タイムラインへ<br/>(閲覧下限 40 点)"]
+  G --> H["7. イベント集約＆重複排除<br/>ベクトル検索 + モデル判定<br/>+ 確認モデルによる再審査"]
+  H -->|新規情報| SEL["毎日精選<br/>(publication/)"]
+  H -->|重複| POOL
+  H --> HEAT["8. 注目度計算<br/>48 時間・独立ソース 1 回<br/>24 時間で半減"]
+  SEL --> REP["9. 自動編さん<br/>日報 08:00（ルールのみ）<br/>週報・月報"]
+```
+
+### フロー 2：一人起業チャンスの抽出と検証ループ
+
+```mermaid
+flowchart LR
+  S["直近 3 日間の精選記事"] --> EX["毎日 06:20 定時抽出<br/>（管理画面から手動実行可）"]
+  EX --> N["需要シグナル<br/>ペイン・シーン・原文証拠"]
+  EX --> O["起業チャンス<br/>1 日 3〜5 件・質重視"]
+  EX --> P["製品事例<br/>成功・失敗・転換<br/>事実と推論を分離"]
+  N -.裏付け.-> O
+  O --> V["9 項目の検証計画<br/>仮説・対象・判断基準"]
+  V --> MY["マイチャンス<br/>匿名保存・メモ・検証記録"]
+  V --> REV["管理画面での証拠レビュー<br/>E1（収益データ）〜 E4（推測）<br/>AI は「検証済み」にしない"]
+```
+
+---
+
+## 主な機能
 
 | | |
 |---|---|
-| **6 種類の情報源** | RSS、ウェブリスト、JSON API、X アカウント、WeChat 公式アカウント、自分のスクリプトからのプッシュ。情報源は 3 段階（一次公式・公式アカウント準公式・メディア個人）で、段階ごとに精選しきい値が違い、取得頻度は出力に応じて自動調整されます |
-| **精選** | プリスクリーニング、同じ基準での独立 2 回採点、段階しきい値による採否。同じニュースは 1 スロットのみ、言い換えた重複は入りません |
-| **執筆** | 中国語見出し、答えから始まる要約、機会ヒント、外国語全文の翻訳。分類・タグ・ニュースの事実は別々に抽出。原文が名前を出していない会社を見出しに書き込むことをモデルが防がれます |
-| **クラスタリング** | 異なる情報源の同じ出来事は 1 つのイベントになり、その後の進展は同じイベントにぶら下がり、イベントページに総括があります。人が直した帰属は上書きされません |
-| **日報・週報・月報** | 日報はルールでその日の重要ニュースを編集し、モデルを呼びません。週報・月報は日報から編さんし、モデルは総括とコーナー導入だけを書きます |
-| **チャンスライブラリ** | 毎日、需要シグナルから抽出される一人起業チャンス。独立した詳細ページ：3 次元分析、証拠レベル、未知の情報、検証提案 |
-| **製品事例** | 成功・失敗・転換の事例、ビジネスモデルと獲客の分析、事実と推論の分離 |
-| **マイチャンス** | チャンスの保存、研究ステータス、メモ、次のアクション、検証記録。匿名デバイスキーで、登録不要、データは読者自身のブラウザだけに保存されます |
-| **管理画面** | チャンス管理、証拠レビュー、需要シグナルと事例の管理、検証記録の閲覧。情報源の管理と試し取得、人の手での訂正、ステップごとのモデル選択、予算ブレーカー、実行ログとアラート |
-| **エージェント向け** | RSS（精選・全部・全文・日報・週報・月報）、公開 API、MCP、Agent Markdown、`llms.txt`。人とエージェントに同じ内容を |
+| **6 種類の情報源** | RSS、ウェブリスト、JSON API、X アカウント、WeChat 公式アカウント、外部スクリプトからのプッシュ。3 段階のティア設定と取得頻度の自動調整に対応 |
+| **独立 2 回採点** | プリスクリーニング後に同一基準で独立 2 回採点。ティア別しきい値で採否を決定し、SelectBench で自前サンプルによる評価・校正が可能 |
+| **構造化執筆** | 見出し・答え先行的要約・機会ヒント・翻訳を生成。エンティティ辞書により原文にない企業名の混入を防止 |
+| **クラスタリングと注目度** | 複数メディアの同一ニュースを 1 イベントへ統合し続報を紐づけ。48 時間内の独立情報源数と 24 時間半減期で注目度を算出 |
+| **日報・週報・月報** | 日報はモデルを使わずルールのみで編さん。週報・月報は日報から集約し、総括内の固有名詞・数値のハルシネーションを検証 |
+| **チャンスライブラリ＆事例** | 毎日抽出される一人起業チャンス（3 次元分析・E1〜E4 証拠レベル・未知の情報・検証提案）と製品事例ライブラリ |
+| **マイチャンス** | 登録不要の匿名キーでチャンスを保存し、研究ステータス・メモ・検証結果を管理 |
+| **管理画面** | 情報源の試し取得、コンテンツ診断、ステップ別モデル切替、予算ブレーカー、チャンス審査、Cookie レスアクセス統計 |
+| **エージェント対応** | RSS、公開 REST API v1（OpenAPI 3.1）、MCP（`/api/mcp`）、Agent Markdown、`llms.txt` を標準提供 |
 
-## 起動する
+---
 
-[Docker](https://docs.docker.com/get-started/get-docker/)、[Node.js 24](https://nodejs.org/en/download)（`init-env` で設定を生成するのに必要）、および OpenAI 互換のモデル API キー（DeepSeek、Qwen、GLM など）が必要です。
+## ディレクトリ構成
+
+```text
+OneBizRadar/
+├── apps/                 # api (Fastify) / worker (pg-boss) / web (React Router SSR)
+├── packages/             # backend（コアエンジン） / contracts（共有型定義）
+├── modules/              # opportunities（チャンス機能） / visits（匿名アクセス統計）
+├── site/                 # サイト固有設定（コピー、ブランド、モデル定義、モジュール登録）
+├── industry/             # 業界パック（分類、トピック、初期情報源、プロンプト、しきい値）
+├── database/migrations/  # オンライン安全な SQL マイグレーション
+├── scripts/              # 初期化、マイグレーション、評価（eval-*）、スモークテスト
+├── docs/                 # 設計・カスタマイズ・デプロイドキュメント
+└── tests/                # バックエンド＆アーキテクチャ境界テスト
+```
+
+---
+
+## クイックスタート
+
+[Docker](https://docs.docker.com/get-started/get-docker/)、[Node.js 24](https://nodejs.org/en/download)、および OpenAI 互換の API キー（DeepSeek、Qwen、GLM など）が必要です。
 
 ```bash
-git clone <このリポジトリ> onebiz-radar
+git clone https://github.com/oye404/OneBizRadar.git onebiz-radar
 cd onebiz-radar
 node scripts/init-env.ts --llm-key <あなたのモデル API キー>
 docker compose up -d --build
 ```
 
-<http://localhost:3000> を開いてください。管理画面は `/admin`、パスワードは `.env` の `ADMIN_PASSWORD` にあります。初回起動時にデモ情報源（`industry/sources.json`）を取り込み、数分でコンテンツが出始めます。最初のチャンスは、その日の素材の処理が終わった後、定時タスク（または管理画面からの手動実行）で生成されます。
+<http://localhost:3000> を開いてください。管理画面は `/admin`（パスワードは `.env` の `ADMIN_PASSWORD`）、Agent 連携ガイドは `/agent` にあります。
 
-Node のないマシン、中国大陸のサーバー、ドメインと HTTPS の設定、Docker を使わない実行については [デプロイ](docs/deploy.md)（中国語）を、テストのローカル実行は [アーキテクチャ](docs/architecture.md) と [`AGENTS.md`](AGENTS.md)（いずれも中国語）を参照してください。
+```bash
+# ローカルでの型チェックとテスト
+npm run typecheck
+DATABASE_URL=postgres://127.0.0.1:5432/onebizradar_test npm test
+npm run build -w @onebizradar/web && npm run test:web
+```
 
-## 別のビジネスに変えるには
+---
 
-このエンジンは業界を選びません。[`site/`](site/)（サイト名、コピー、ブランディング）と [`industry/`](industry/)（分類、情報源、プロンプト、しきい値）を自分の業界のものに替えれば、コードはほとんど触りません。手順は [カスタマイズ](docs/customize.md)（中国語）にあります。Claude Code や Codex のようなエージェントに、リポジトリを渡してこう言ってください：
+## 別の業界に変えるには
+
+[`site/`](site/) と [`industry/`](industry/) を差し替えるだけで、別の業界のサイトに転用できます（手順は [カスタマイズ](docs/customize.md) 参照）。Claude Code や Codex に渡す場合のプロンプト例：
 
 ```text
 AGENTS.md と docs/customize.md を読んで、このサイトを「XX 業界」のサイトに変えてください。
@@ -93,19 +273,21 @@ AGENTS.md と docs/customize.md を読んで、このサイトを「XX 業界」
 終わったら npm run typecheck、npm test、node scripts/smoke.ts を実行し、私自身が決めるべきことを教えてください。
 ```
 
+---
+
 ## ドキュメント
 
 | ドキュメント | 内容 |
 |---|---|
-| [業界に変える](docs/customize.md) | サイト名、分類、トピック、情報源、プロンプト、しきい値、モデル、ブランディングを順番に |
-| [情報源](docs/sources.md) | 6 種類の情報源の設定、段階と全文、取得頻度、外部プッシュ |
-| [精選とキャリブレーション](docs/selection.md) | 素材がどう精選になり日報に載るか。自分のサンプルでのキャリブレーション |
-| [イベントグルーピング](docs/grouping.md) | イベント関係の判断方法。自分でラベル付けしたペアでの評価 |
+| [アーキテクチャ](docs/architecture.md) | 3 プロセス、不変ルール、ディレクトリ、モジュール、マイグレーション、公開出口、テスト |
+| [業界に変える](docs/customize.md) | サイト名、分類、トピック、情報源、プロンプト、しきい値、モデル、ブランディング |
+| [情報源](docs/sources.md) | 6 種類の情報源設定、ティアと全文、取得頻度、外部プッシュ |
+| [精選とキャリブレーション](docs/selection.md) | 精選と日報のルール、自前サンプルでのしきい値校正 |
+| [イベントグルーピング](docs/grouping.md) | イベント関係の判定とペア評価 |
 | [デプロイ](docs/deploy.md) | Docker、ドメインと HTTPS、中国大陸、更新、バックアップ、コスト |
-| [アーキテクチャ](docs/architecture.md) | 3 つのプロセス、変えないルール、ディレクトリ、モジュール、マイグレーション、公開出口、テスト |
 
-スタック：Node.js 24 · TypeScript · React Router（サーバーサイドレンダリング）· Fastify · PostgreSQL · pg-boss · Tailwind CSS · Docker Compose。
+スタック：Node.js 24 · TypeScript · React Router（SSR）· Fastify · PostgreSQL 17 · pg-boss · Tailwind CSS · Docker Compose。
 
 ## ライセンス
 
-コードは [MIT ライセンス](LICENSE) です。フォントには独自のライセンスがあります。[NOTICE](NOTICE) を参照してください。
+コードは [MIT ライセンス](LICENSE) です。フォントのライセンスは [NOTICE](NOTICE) を参照してください。
